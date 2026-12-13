@@ -68,7 +68,7 @@
     let pid = (M.me() || M.state.profiles[0] || {}).id;
     const chooser = h('div', { class: 'chips', role: 'group', 'aria-label': 'Infant' });
     const content = h('div');
-    area.append(tempsConfig(), chooser, content, gestio(), copia(), seguretat(),
+    area.append(M.nuvol && M.nuvol.available ? M.nuvol.card() : null, tempsConfig(), chooser, content, gestio(), copia(), seguretat(),
       h('p', { class: 'muted small center' }, 'Versió ' + self.VERSIO.numero + ' · ' + self.VERSIO.data));
     function paintChooser() {
       chooser.replaceChildren(...M.state.profiles.map(p => h('button', { class: 'chip' + (p.id === pid ? ' on' : ''), type: 'button', 'aria-pressed': String(p.id === pid), onclick: () => { pid = p.id; paintChooser(); paint(); } }, p.avatar + ' ' + p.name)));
@@ -206,23 +206,6 @@
     if (!data || data.app !== 'aprenen-1r' || !Array.isArray(data.profiles)) throw new Error('El codi no té dades vàlides.');
     return data.profiles;
   }
-  /* Combina el progrés del mateix infant de dos aparells: es queda amb el màxim o el més recent de cada cosa */
-  function merge(cur, inc) {
-    if ((inc.resetAt || 0) > (cur.resetAt || 0)) { const keep = { id: cur.id }; Object.assign(cur, inc, keep); return; }
-    for (const [k, v] of Object.entries(inc.stars || {})) cur.stars[k] = Math.max(cur.stars[k] || 0, v);
-    cur.stickers = [...new Set([...cur.stickers, ...(inc.stickers || [])])];
-    for (const [d, s] of Object.entries(inc.days || {})) cur.days[d] = Math.max(cur.days[d] || 0, s);
-    for (const [d, s] of Object.entries(inc.extra || {})) cur.extra[d] = Math.max(cur.extra[d] || 0, s);
-    const seen = new Set(cur.sessions.map(s => s.d + (s.mode || '')));
-    (inc.sessions || []).forEach(s => { if (!seen.has(s.d + (s.mode || ''))) cur.sessions.push(s); });
-    cur.sessions.sort((a, b) => a.d - b.d);
-    for (const [id, c] of Object.entries(inc.conc || {})) {
-      const mod = MODULS[id];
-      if (!cur.conc[id]) cur.conc[id] = c;
-      else if (mod && mod.merge) mod.merge(cur.conc[id], c);
-    }
-    if ((inc.nameAt || 0) > (cur.nameAt || 0)) { cur.name = inc.name; cur.avatar = inc.avatar; cur.lletra = inc.lletra; cur.nameAt = inc.nameAt; }
-  }
   function copia() {
     const out = h('textarea', { class: 'input code', rows: 3, readonly: true, 'aria-label': 'Codi per copiar' });
     const inp = h('textarea', { class: 'input code', rows: 3, placeholder: 'Enganxa aquí el codi de l’altre aparell', 'aria-label': 'Codi per importar' });
@@ -241,7 +224,7 @@
             const p = M.fixProfile(Object.assign(M.newProfile(raw.name, raw.avatar), raw));
             if (M.state.deleted[p.id]) p.id = M.newProfile('x').id;
             const cur = M.state.profiles.find(x => x.id === p.id);
-            if (cur) { merge(cur, p); msgs.push(cur.name + ': progrés combinat'); } else { M.state.profiles.push(p); msgs.push(p.name + ': afegit'); }
+            if (cur) { M.mergeProfile(cur, p); msgs.push(cur.name + ': progrés combinat'); } else { M.state.profiles.push(p); msgs.push(p.name + ': afegit'); }
           });
           if (!M.state.active && M.state.profiles.length) M.state.active = M.state.profiles[0].id;
           M.save(); inp.value = ''; M._dash.refresh(); M.modal(h('div', { class: 'adult-ui' }, h('h2', null, 'Fet!'), h('ul', null, msgs.map(m => h('li', null, m)))));

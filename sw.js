@@ -4,7 +4,7 @@ const CACHE = 'aprenen-1r-' + self.VERSIO.numero;
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './comu/css/estils.css', './comu/fonts/andika-400.woff2', './comu/fonts/andika-700.woff2', './comu/fonts/playwrite-es.woff2',
-  './comu/js/versio.js', './comu/js/nucli.js', './comu/js/cataleg.js', './comu/js/temps.js', './comu/js/portal.js', './comu/js/pares.js', './comu/js/materia.js',
+  './comu/js/versio.js', './comu/js/nucli.js', './comu/js/cataleg.js', './comu/js/temps.js', './comu/js/nuvol-config.js', './comu/js/nuvol.js', './privacitat.html', './comu/js/portal.js', './comu/js/pares.js', './comu/js/materia.js',
   './matematiques/index.html',
   './matematiques/desenes/index.html', './matematiques/desenes/materials.js', './matematiques/desenes/explica.js', './matematiques/desenes/desenes.js', './matematiques/desenes/pares.js',
   './img/icona.svg', './img/icona-180.png', './img/icona-192.png', './img/icona-512.png'

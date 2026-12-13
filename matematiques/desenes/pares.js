@@ -63,13 +63,6 @@
 
   M.registraPares({
     id: 'desenes', resum, detall,
-    accions: p => [{ label: 'Obre tots els nivells de les desenes', run: async () => { const d = M.conc('desenes', p); d.obert = C.nivells.length; M.toast('Nivells oberts'); } }],
-    merge(cur, inc) {
-      cur.obert = Math.max(cur.obert || 1, inc.obert || 1);
-      for (const [k, v] of Object.entries(inc.nivells || {})) { const c = cur.nivells[k]; cur.nivells[k] = !c ? v : { rondes: Math.max(c.rondes || 0, v.rondes || 0), best: Math.max(c.best || 0, v.best || 0), fet: c.fet || v.fet }; }
-      for (const [k, v] of Object.entries(inc.nums || {})) { const c = cur.nums[k]; cur.nums[k] = !c ? v : { ok: Math.max(c.ok, v.ok), ko: Math.max(c.ko, v.ko), last: Math.max(c.last, v.last) }; }
-      for (const [k, v] of Object.entries(inc.tipus || {})) { const c = cur.tipus[k]; cur.tipus[k] = !c ? v : { ok: Math.max(c.ok, v.ok), ko: Math.max(c.ko, v.ko) }; }
-      cur.vist = Object.assign({}, inc.vist || {}, cur.vist || {});
-    }
+    accions: p => [{ label: 'Obre tots els nivells de les desenes', run: async () => { const d = M.conc('desenes', p); d.obert = C.nivells.length; M.toast('Nivells oberts'); } }]
   });
 })(window.M);
