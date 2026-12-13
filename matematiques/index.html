@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ca" data-lletra="pal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="text-scale" content="scale">
+  <meta name="theme-color" content="#fff8ec">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Matemàtiques de 1r: les desenes i aviat sumes i restes.">
+  <title>Matemàtiques · Aprenen amb jocs 1er</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../img/icona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/icona-180.png">
+  <link rel="preload" href="../comu/fonts/andika-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../comu/css/estils.css">
+</head>
+<body data-base="../" data-materia="mat">
+  <header class="top">
+    <button class="who" id="who" type="button" aria-label="Canvia de jugador"></button>
+    <a class="brand" href="../index.html#/inici"><span class="brand-x" aria-hidden="true">1r</span> Aprenen amb jocs</a>
+    <div class="top-right">
+      <span class="sol" id="sol" hidden role="img" aria-label="Temps de joc d'avui"><i></i></span>
+      <a class="top-stars" href="../index.html#/album" aria-label="Estrelles"><span aria-hidden="true">★</span> <b id="topStars">0</b></a>
+      <a class="top-parents" href="../index.html#/pares" aria-label="Zona de pares">👪</a>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <nav class="bottom-nav" aria-label="Menú principal">
+    <a class="nav-btn" data-nav="portal" href="../index.html#/inici"><span aria-hidden="true">🏠</span>Inici</a>
+    <a class="nav-btn" data-nav="inici" href="#/inici"><span aria-hidden="true">🔢</span>Mates</a>
+    <a class="nav-btn" data-nav="album" href="../index.html#/album"><span aria-hidden="true">📒</span>Àlbum</a>
+  </nav>
+
+  <noscript>Aquesta web necessita JavaScript.</noscript>
+  <script src="../comu/js/versio.js"></script>
+  <script src="../comu/js/nucli.js"></script>
+  <script src="../comu/js/cataleg.js"></script>
+  <script src="../comu/js/temps.js"></script>
+  <script src="../comu/js/materia.js"></script>
+  <script>M.start();</script>
+</body>
+</html>
