@@ -1,0 +1,59 @@
+# Aprenen amb jocs 1er
+
+Portal de petites webs per repassar el que es fa a **1r de primària**. Cada web treballa **un sol concepte**
+i les sessions són curtes: per defecte **7 minuts al dia** per infant, i després surt "Prou per avui!".
+
+Ara hi ha: **Matemàtiques › Les desenes** (del 10 al 199). Aviat: sumes, restes i altres matèries.
+
+## Com es fa servir
+
+- En línia: obre `index.html` (o l'adreça de GitHub Pages).
+- En local: obre `index.html` amb el navegador. Per provar el mode sense connexió cal un servidor
+  (per exemple `python3 -m http.server`).
+- Tot es guarda al navegador de l'aparell. No hi ha comptes ni s'envia res enlloc.
+
+## Estructura
+
+```
+index.html                    portal del curs: qui juga, matèries, àlbum, zona de pares
+matematiques/index.html       pàgina de la matèria: agrupa els temes
+matematiques/desenes/         un tema = una carpeta
+  index.html                  la web del tema
+  materials.js                palets, multibase, marcs de 10, regletes, àbac, diners, recta, taulell
+  explica.js                  "Entén-ho" de cada nivell
+  desenes.js                  nivells, exercicis, pràctica i memòria
+  pares.js                    mòdul del tema per a la zona de pares
+comu/                         part comuna a totes les webs del curs
+  js/nucli.js                 dades, perfils, estrelles per matèria, àlbum, finestres, teclat, navegació
+  js/cataleg.js               llista de matèries i temes (aquí s'afegeix un tema nou)
+  js/temps.js                 PIN i límit de temps diari (+3 minuts amb PIN)
+  js/portal.js                pantalles del portal
+  js/materia.js               pantalla genèrica d'una matèria
+  js/pares.js                 zona de pares (part comuna; carrega el mòdul de cada tema)
+  js/versio.js                número de versió i data
+  css/estils.css, fonts/      estils i lletres (Andika i Playwrite ES, llicència OFL)
+sw.js                         mode sense connexió per a tot el portal
+```
+
+## Afegir un tema nou (per exemple, les sumes)
+
+1. Crea la carpeta `matematiques/sumes/` amb el seu `index.html` (copia el de les desenes i canvia
+   `data-concepte`, el títol i els scripts propis).
+2. A `comu/js/cataleg.js`, treu `aviat: true` del tema i posa-hi `href`, `nivells` i `pares`.
+3. Crea `matematiques/sumes/pares.js` i registra'l amb `M.registraPares({ id, resum, detall })`.
+   La zona de pares el mostrarà sol, i el comptarà al progrés general de la matèria.
+4. Afegeix els fitxers nous a la llista de `sw.js` i puja la versió a `comu/js/versio.js`.
+
+## Criteris acordats
+
+- Un concepte per web. Sessions curtes (7 minuts al dia per defecte; la família en pot afegir 3 amb el PIN).
+- Perfils compartits per tot el curs. Estrelles separades per matèria. Àlbum d'adhesius per perfil
+  (un adhesiu cada 10 estrelles, sumant totes les matèries).
+- Lletra de pal per defecte; es pot triar lletra d'impremta o lligada per a cada infant. Els números
+  sempre surten en lletra clara.
+- Les pistes mai donen el resultat: expliquen l'estratègia i ressalten el material.
+- Molta varietat de materials i maneres d'explicar-ho (com a Taules en joc).
+- Sense àudio fins que arribin les webs de llengua (fonètica i comprensió oral).
+- Segueix les pautes de Modern Web Guidance de Chrome (finestres `<dialog>`, mides en `rem`,
+  escala de text del sistema, transicions entre pàgines, etc.).
+- Cada canvi publicat: puja la versió a `comu/js/versio.js`.
