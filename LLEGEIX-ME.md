@@ -1,4 +1,4 @@
-# Aprenen amb jocs 1er
+# Aprenem amb jocs 1r
 
 Portal de petites webs per repassar el que es fa a **1r de primària**. Cada web treballa **un sol concepte**
 i les sessions són curtes: per defecte **7 minuts al dia** per infant, i després surt "Prou per avui!".
