@@ -1,4 +1,4 @@
-/* Aprenen amb jocs 1er · pàgina d'una matèria: agrupa les webs (conceptes) d'aquesta matèria */
+/* Aprenem amb jocs 1r · pàgina d'una matèria: agrupa les webs (conceptes) d'aquesta matèria */
 'use strict';
 (function (M) {
   const { h } = M;

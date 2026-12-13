@@ -1,4 +1,4 @@
-/* Aprenen amb jocs 1er · catàleg de conceptes (temes) de cada matèria.
+/* Aprenem amb jocs 1r · catàleg de conceptes (temes) de cada matèria.
    Cada tema és una web pròpia (una carpeta) i només treballa una idea.
    Per afegir-ne un: una entrada aquí + la seva carpeta, amb el seu mòdul per a la zona de pares (camp "pares"). */
 'use strict';

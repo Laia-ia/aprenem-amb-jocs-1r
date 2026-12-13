@@ -1,4 +1,4 @@
-/* Aprenen amb jocs 1er · portal del curs: qui juga, matèries, àlbum i "prou per avui" */
+/* Aprenem amb jocs 1r · portal del curs: qui juga, matèries, àlbum i "prou per avui" */
 'use strict';
 (function (M) {
   const { h } = M;
@@ -33,7 +33,7 @@
     if (!ps.length) {
       main.append(h('div', { class: 'welcome' },
         h('div', { class: 'welcome-art', 'aria-hidden': 'true' }, ['🔢', '📦', '⭐', '🐸', '🎈'].map((e, i) => h('span', { style: { animationDelay: i * 0.15 + 's' } }, e))),
-        h('h1', null, 'Aprenen amb jocs 1er'),
+        h('h1', null, 'Aprenem amb jocs 1r'),
         h('p', null, 'Petits jocs per repassar el que fem a classe. Unes quantes activitats cada dia, i prou!'),
         h('button', { class: 'btn btn-primary btn-lg', type: 'button', onclick: create }, 'Comencem! →'),
         h('p', { class: 'muted small' }, 'Tot es guarda en aquest aparell. No cal internet ni cap compte.')));

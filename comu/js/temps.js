@@ -1,4 +1,4 @@
-/* Aprenen amb jocs 1er · PIN de la família i límit de temps diari ("Prou per avui!") */
+/* Aprenem amb jocs 1r · PIN de la família i límit de temps diari ("Prou per avui!") */
 'use strict';
 (function (M) {
   const { h } = M;

@@ -1,4 +1,4 @@
-/* Aprenen amb jocs 1er · mode sense connexió per a tot el portal (un sol service worker a l'arrel) */
+/* Aprenem amb jocs 1r · mode sense connexió per a tot el portal (un sol service worker a l'arrel) */
 importScripts('comu/js/versio.js');
 const CACHE = 'aprenen-1r-' + self.VERSIO.numero;
 const FILES = [

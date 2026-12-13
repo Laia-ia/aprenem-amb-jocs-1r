@@ -1,4 +1,4 @@
-/* Aprenen amb jocs 1er · nucli comú a totes les pàgines:
+/* Aprenem amb jocs 1r · nucli comú a totes les pàgines:
    dades i perfils, estrelles per matèria, àlbum, finestres, teclat, navegació i lletra. */
 'use strict';
 window.M = {};

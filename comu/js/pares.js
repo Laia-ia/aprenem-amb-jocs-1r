@@ -1,4 +1,4 @@
-/* Aprenen amb jocs 1er · zona de pares (part comuna).
+/* Aprenem amb jocs 1r · zona de pares (part comuna).
    Aquesta part no cal tocar-la quan s'afegeix un tema nou: cada tema porta el seu propi mòdul
    (per exemple matematiques/desenes/pares.js) i el declara al catàleg (comu/js/cataleg.js, camp "pares").
    El mòdul es registra amb M.registraPares({ id, resum(p), detall(p) }). */
@@ -200,7 +200,7 @@
   }
   async function decode(code) {
     code = String(code).replace(/\s+/g, '');
-    if (!code.startsWith('A1R-')) throw new Error('Aquest codi no és d’Aprenen amb jocs 1er.');
+    if (!code.startsWith('A1R-')) throw new Error('Aquest codi no és d’Aprenem amb jocs 1r.');
     const stream = new Blob([fromB64(code.slice(4))]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
     const data = JSON.parse(new TextDecoder().decode(await new Response(stream).arrayBuffer()));
     if (!data || data.app !== 'aprenen-1r' || !Array.isArray(data.profiles)) throw new Error('El codi no té dades vàlides.');
