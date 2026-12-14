@@ -27,6 +27,7 @@ comu/                         part comuna a totes les webs del curs
   js/nucli.js                 dades, perfils, estrelles per matèria, àlbum, finestres, teclat, navegació
   js/cataleg.js               llista de matèries i temes (aquí s'afegeix un tema nou)
   js/temps.js                 PIN i límit de temps diari (+3 minuts amb PIN)
+  js/nuvol.js, nuvol-config.js  compte de família al núvol (Firebase, compartit amb 3r)
   js/portal.js                pantalles del portal
   js/materia.js               pantalla genèrica d'una matèria
   js/pares.js                 zona de pares (part comuna; carrega el mòdul de cada tema)
@@ -34,6 +35,13 @@ comu/                         part comuna a totes les webs del curs
   css/estils.css, fonts/      estils i lletres (Andika i Playwrite ES, llicència OFL)
 sw.js                         mode sense connexió per a tot el portal
 ```
+
+## Còpia al núvol (compte de família)
+
+- Opcional. Fa servir el **mateix projecte de Firebase i el mateix compte** que Taules en joc (`comu/js/nuvol-config.js`).
+- Els infants de 1r es guarden a `families/{uid}/cursos/1r/nens/{id}`; els de Taules en joc continuen a `families/{uid}/nens/{id}`. No es barregen.
+- `firestore.rules` conté les regles completes (3r + cursos). Cal publicar-les a Firebase > Firestore > Reglas.
+- La combinació de progrés és `M.mergeProfile` (nucli.js): serveix per al núvol i per al codi d'importació.
 
 ## Afegir un tema nou (per exemple, les sumes)
 

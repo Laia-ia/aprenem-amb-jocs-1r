@@ -107,6 +107,32 @@ window.M = {};
   });
   M.me = () => M.state.profiles.find(p => p.id === M.state.active) || null;
 
+  /* ---------- Combinar el progrés del mateix infant de dos aparells (codi o núvol) ----------
+     De cada dada numèrica es queda el valor més gran (encerts, estrelles, minuts, dates...),
+     i les llistes s'ajunten. Si en un aparell s'ha esborrat el progrés més tard (resetAt), mana aquell. */
+  function deepMax(cur, inc) {
+    for (const [k, v] of Object.entries(inc || {})) {
+      const c = cur[k];
+      if (typeof v === 'number' && typeof c === 'number') cur[k] = Math.max(c, v);
+      else if (v && typeof v === 'object' && !Array.isArray(v) && c && typeof c === 'object' && !Array.isArray(c)) deepMax(c, v);
+      else if (c == null) cur[k] = JSON.parse(JSON.stringify(v));
+    }
+  }
+  M.mergeProfile = function (cur, inc) {
+    if ((inc.resetAt || 0) > (cur.resetAt || 0)) {
+      ['stars', 'stickers', 'days', 'extra', 'sessions', 'conc'].forEach(k => { cur[k] = JSON.parse(JSON.stringify(inc[k])); });
+      cur.resetAt = inc.resetAt;
+    } else if ((inc.resetAt || 0) === (cur.resetAt || 0)) {
+      deepMax(cur.stars, inc.stars); deepMax(cur.days, inc.days); deepMax(cur.extra, inc.extra); deepMax(cur.conc, inc.conc);
+      cur.stickers = [...new Set([...cur.stickers, ...(inc.stickers || [])])];
+      const seen = new Set(cur.sessions.map(x => x.d + (x.mode || '')));
+      (inc.sessions || []).forEach(x => { if (!seen.has(x.d + (x.mode || ''))) cur.sessions.push(x); });
+      cur.sessions.sort((a, b) => a.d - b.d);
+      if (cur.sessions.length > 200) cur.sessions.splice(0, cur.sessions.length - 200);
+    } // si l'altre té un resetAt més antic, el que porta ja no compta
+    if ((inc.nameAt || 0) > (cur.nameAt || 0)) { cur.name = inc.name; cur.avatar = inc.avatar; cur.lletra = inc.lletra; cur.nameAt = inc.nameAt; }
+  };
+
   /* Dades d'un concepte (p. ex. 'desenes') del perfil actiu */
   M.conc = function (id = M.CONCEPTE, p = M.me()) {
     if (!p) return null;

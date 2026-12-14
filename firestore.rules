@@ -1,0 +1,36 @@
+rules_version = '2';
+// Regles de Firestore del projecte "taules-en-joc", compartit per tots els portals.
+// Aquest fitxer és el mateix que cal tenir publicat a Firebase: inclou
+// Taules en joc (families/{uid}/nens) i els portals per curs (families/{uid}/cursos/{curs}/nens).
+// Copia tot aquest text a Firebase > Firestore > Reglas i prem «Publicar».
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Taules en joc (3r)
+    match /families/{uid}/nens/{nen} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && nen.size() <= 40
+        && request.resource.data.keys().hasOnly(['data', 'deleted', 'at'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 200000
+        && request.resource.data.deleted is bool
+        && request.resource.data.at == request.time;
+    }
+    // Portals per curs: Aprenem amb jocs 1r, 2n...
+    match /families/{uid}/cursos/{curs}/nens/{nen} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && curs in ['1r', '2n', '3r', '4t', '5e', '6e']
+        && nen.size() <= 40
+        && request.resource.data.keys().hasOnly(['data', 'deleted', 'at'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 200000
+        && request.resource.data.deleted is bool
+        && request.resource.data.at == request.time;
+    }
+    // Qualsevol altra cosa, tancada
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
