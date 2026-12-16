@@ -152,12 +152,34 @@
   /* ---------- Contingut de cada nivell ---------- */
   const TOTS = ['palets', 'multibase', 'marcs', 'regletes', 'abac', 'diners'];
   const SENSE_MARCS = ['palets', 'multibase', 'regletes', 'abac', 'diners'];
+  /* Equivalències amb euros: "1 bitllet de 5 € val com 5 monedes d'1 €" (dibuixos de comu/js/euros.js) */
+  E.euros = function (parells, text) {
+    const EU = M.EUROS;
+    let k = 0;
+    const area = h('div');
+    const say = h('p', { class: 'ex-say txt' }, text);
+    function paint() {
+      const [gran, petit] = parells[k];
+      const quants = gran / petit;
+      area.replaceChildren(
+        h('div', { class: 'equival' },
+          EU.grup([gran * 100], { label: EU.nomComplet(gran * 100) }),
+          h('b', { class: 'equival-eq', 'aria-hidden': 'true' }, '='),
+          EU.grup(Array(quants).fill(petit * 100), { label: quants + ' ' + (EU.esMoneda(petit * 100) ? 'monedes' : 'bitllets') + ' de ' + EU.nom(petit * 100) })),
+        h('p', { class: 'ex-say txt center' }, '1 ' + EU.nomComplet(gran * 100) + ' val com ' + quants + ' ' + (EU.esMoneda(petit * 100) ? 'monedes' : 'bitllets') + ' de ' + EU.nom(petit * 100) + '.'),
+        h('div', { class: 'row-btns' }, parells.map(([g, pt], i) => h('button', { class: 'btn btn-sm ' + (i === k ? 'btn-primary' : 'btn-soft'), type: 'button', 'aria-pressed': String(i === k), onclick: () => { k = i; paint(); } }, EU.nom(g * 100) + ' → ' + EU.nom(pt * 100)))));
+    }
+    paint();
+    return h('div', null, say, area);
+  };
+
   E.nivells = {
     1: [
       { t: 'Omple el marc', b: () => E.omple() },
       { t: 'Compta fins a 10', b: () => E.explorer({ min: 0, max: 10, start: 0, steps: [1], mats: ['palets', 'marcs', 'multibase', 'regletes', 'diners'], text: 'Afegeix d\'un en un fins a 10.' }) },
       { t: 'Fem un paquet', b: () => E.fesPaquet({ d: 0, u: 10, text: '10 palets solts. Lliga\'ls i fes un paquet: 1 desena!' }) },
-      { t: 'Maneres de veure el 10', b: () => E.explorer({ start: 10, mats: TOTS, fixed: true, text: 'El 10 és 1 desena. Mira\'l de moltes maneres.' }) }
+      { t: 'Maneres de veure el 10', b: () => E.explorer({ start: 10, mats: TOTS, fixed: true, text: 'El 10 és 1 desena. Mira\'l de moltes maneres.' }) },
+      { t: 'Monedes i bitllets', b: () => E.euros([[2, 1], [5, 1], [10, 1], [10, 5]], 'Hi ha monedes d\'1 € i de 2 €, i bitllets de 5 €, 10 €, 20 €... Mira què valen.') }
     ],
     2: [
       { t: 'Deu i…', b: () => E.explorer({ min: 10, max: 20, start: 10, steps: [1], mats: TOTS, text: 'Tenim 1 desena. Afegeix unitats: deu i u, deu i dos…' }) },
@@ -167,7 +189,8 @@
     3: [
       { t: 'De 10 en 10', b: () => E.explorer({ min: 0, max: 90, start: 10, steps: [10], mats: TOTS, text: 'Afegeix paquets: deu, vint, trenta…' }) },
       { t: 'Salts de desena', b: () => E.recta({ a: 0, b: 100, step: 10, text: 'La granota salta de 10 en 10.' }) },
-      { t: 'La columna del 0', b: () => E.taulell({ start: 1, highlightTens: true, text: 'Totes les desenes senceres acaben en 0. Toca\'n una.' }) }
+      { t: 'La columna del 0', b: () => E.taulell({ start: 1, highlightTens: true, text: 'Totes les desenes senceres acaben en 0. Toca\'n una.' }) },
+      { t: 'Bitllets de desenes', b: () => E.euros([[20, 10], [50, 10], [100, 10]], 'Els bitllets de 20 €, 50 € i 100 € són desenes senceres.') }
     ],
     4: [
       { t: 'Desenes i unitats', b: () => E.explorer({ min: 0, max: 50, start: 23, steps: [1, 10], mats: TOTS, text: 'Canvia les desenes i les unitats.' }) },

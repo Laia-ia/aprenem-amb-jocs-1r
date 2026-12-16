@@ -9,13 +9,13 @@
   /* ---------- Què toca a cada nivell ---------- */
   const TOTS = ['palets', 'multibase', 'marcs', 'regletes', 'abac', 'diners'];
   const L = {
-    1: { nums: () => M.rand(1, 10), mats: ['palets', 'marcs', 'multibase', 'regletes', 'diners'], tipus: { quants: 3, falten: 3, paquet: 2, compara: 2, recta: 1 }, choice: true },
-    2: { nums: () => M.rand(10, 20), mats: TOTS, tipus: { quants: 3, du: 3, construeix: 2, paquet: 2, recta: 2, veins: 2, compara: 1, serie: 1 } },
-    3: { nums: () => M.rand(1, 9) * 10, mats: TOTS, tipus: { quants: 3, du: 2, construeix: 2, recta: 2, serie: 2, compara: 1, veins: 1, nom: 1 } },
-    4: { nums: () => M.rand(21, 50), mats: TOTS, tipus: { quants: 3, du: 3, construeix: 2, recta: 1, veins: 1, compara: 2, descompon: 2, paquet: 1, serie: 1 } },
-    5: { nums: () => M.rand(21, 99), mats: TOTS, tipus: { quants: 2, du: 2, construeix: 2, recta: 1, veins: 1, desena: 2, compara: 2, descompon: 2, trenca: 1, nom: 1 } },
-    6: { nums: () => M.pick([M.rand(90, 110), M.rand(95, 105), 100]), mats: ['palets', 'multibase', 'regletes', 'abac', 'diners'], tipus: { quants: 3, du: 2, construeix: 2, veins: 3, serie: 2, compara: 1 } },
-    7: { nums: () => M.rand(100, 199), mats: ['palets', 'multibase', 'regletes', 'abac', 'diners'], tipus: { quants: 3, du: 2, construeix: 2, recta: 1, veins: 1, desena: 2, compara: 2, descompon: 2 } }
+    1: { nums: () => M.rand(1, 10), mats: ['palets', 'marcs', 'multibase', 'regletes', 'diners'], tipus: { quants: 3, falten: 3, paquet: 2, compara: 2, recta: 1, euros: 1 }, choice: true },
+    2: { nums: () => M.rand(10, 20), mats: TOTS, tipus: { quants: 3, du: 3, construeix: 2, paquet: 2, recta: 2, veins: 2, compara: 1, serie: 1, euros: 1 } },
+    3: { nums: () => M.rand(1, 9) * 10, mats: TOTS, tipus: { quants: 3, du: 2, construeix: 2, recta: 2, serie: 2, compara: 1, veins: 1, nom: 1, euros: 1 } },
+    4: { nums: () => M.rand(21, 50), mats: TOTS, tipus: { quants: 3, du: 3, construeix: 2, recta: 1, veins: 1, compara: 2, descompon: 2, paquet: 1, serie: 1, euros: 2 } },
+    5: { nums: () => M.rand(21, 99), mats: TOTS, tipus: { quants: 2, du: 2, construeix: 2, recta: 1, veins: 1, desena: 2, compara: 2, descompon: 2, trenca: 1, nom: 1, euros: 2 } },
+    6: { nums: () => M.pick([M.rand(90, 110), M.rand(95, 105), 100]), mats: ['palets', 'multibase', 'regletes', 'abac', 'diners'], tipus: { quants: 3, du: 2, construeix: 2, veins: 3, serie: 2, compara: 1, euros: 1 } },
+    7: { nums: () => M.rand(100, 199), mats: ['palets', 'multibase', 'regletes', 'abac', 'diners'], tipus: { quants: 3, du: 2, construeix: 2, recta: 1, veins: 1, desena: 2, compara: 2, descompon: 2, euros: 2 } }
   };
   const wpick = obj => { const e = Object.entries(obj); let r = Math.random() * e.reduce((s, x) => s + x[1], 0); for (const [k, w] of e) { r -= w; if (r <= 0) return k; } return e[0][0]; };
 
@@ -160,6 +160,18 @@
     const visual = h('p', { class: 'nom-q txt' }, M.nom(n));
     return { type: 'nom', n, say: 'Quin número és?', visual, mode: 'choice', answer: n, choices: choicesNear(n, lv),
       hint: () => 'Llegeix-lo a poc a poc. La primera paraula diu les desenes.', done: () => [M.bigNum(n), ' = ', M.nom(n)] };
+  };
+
+  /* ---------- Diners de veritat: monedes d'1 i 2 € i bitllets de 5 a 100 € ----------
+     Sense cèntims a 1r de moment (M.EUROS ja els té per quan facin falta). */
+  const EUROS_NIVELL = lv => lv <= 1 ? [1, 2, 5, 10] : lv <= 2 ? [1, 2, 5, 10, 20] : lv <= 5 ? [1, 2, 5, 10, 20, 50] : [1, 2, 5, 10, 20, 50, 100];
+  G.euros = lv => {
+    const n = Math.max(1, L[lv].nums());
+    const peces = M.EUROS.reparteixVariat(n * 100, EUROS_NIVELL(lv).filter(v => v <= n).map(v => v * 100));
+    const visual = M.EUROS.grup(peces, { label: 'Quants euros hi ha?' });
+    return { type: 'euros', n, say: 'Quants euros hi ha?', visual, mode: L[lv].choice ? 'choice' : 'num', answer: n, choices: L[lv].choice ? choicesNear(n, lv) : null,
+      hint: () => { highlight(visual, '.g-bitllets'); return 'Comença pels bitllets, del més gran al més petit, i ves sumant. Després afegeix les monedes: la de 2 € val com dues d\'1 €.'; },
+      done: () => [M.bigNum(n), ' €'] };
   };
 
   function makeQuestions(lv, count, mix) {
@@ -400,6 +412,88 @@
     }
   }
 
+  /* ---------- La botiga: paga el preu just amb monedes i bitllets ---------- */
+  const COSES = ['🍎', '🍌', '🧃', '🥐', '🍦', '🖍️', '📒', '🧸', '⚽', '🪀', '🎈', '🧩', '🚲', '🛴', '🎒', '🪁', '🎨', '🦖'];
+  const BOTIGA = 3; // compres per partida: curt
+  function botiga(main, lv) {
+    const vals = EUROS_NIVELL(lv);
+    const preus = [];
+    let guard = 0;
+    while (preus.length < BOTIGA && guard++ < 50) { const n = Math.max(1, L[lv].nums()); if (!preus.includes(n) || guard > 40) preus.push(n); }
+    let k = 0, errors = 0, encerts = 0;
+    main.append(M.pageHead('La botiga', { back: 'nivell/' + lv, emoji: '🛒', sub: null }));
+    const dots = h('div', { class: 'dots', 'aria-hidden': 'true' }, preus.map(() => h('i')));
+    const box = h('div', { class: 'qbox-wrap' });
+    main.append(dots, box);
+    M.busy = true;
+    M.onLeave(() => M.releaseBusy());
+    compra();
+
+    function compra() {
+      if (k >= preus.length) return final();
+      if (M.checkTime()) return;
+      const preu = preus[k], cosa = M.pick(COSES);
+      const posat = [];
+      let intents = 0;
+      M._preu = preu; // per a les proves automàtiques
+      M.$$('i', dots).forEach((d, j) => d.className = j < k ? 'done' : j === k ? 'cur' : '');
+      const safata = h('div', { class: 'safata', 'aria-live': 'polite' });
+      const hint = h('div', { class: 'hint', hidden: true, 'aria-live': 'polite' });
+      const fb = h('div', { class: 'feedback', 'aria-live': 'polite' });
+      const cartera = h('div', { class: 'cartera' }, vals.map(v => h('button', { class: 'diner-btn', type: 'button', 'data-v': v, 'aria-label': 'Posa ' + M.EUROS.nomComplet(v * 100), onclick: () => { if (posat.length < 20) { posat.push(v); pinta(); } } }, M.EUROS.dibuix(v * 100))));
+      const paga = h('button', { class: 'btn btn-primary btn-lg wide', type: 'button', onclick: comprova }, '💶 Paga');
+      const card = h('section', { class: 'card qcard botiga' },
+        h('div', { class: 'etiqueta' }, h('span', { class: 'cosa', 'aria-hidden': 'true' }, cosa), h('span', { class: 'preu' }, M.bigNum(preu), h('b', null, ' €'))),
+        h('h2', { class: 'say txt' }, 'Paga el preu just.'),
+        h('p', { class: 'muted small txt' }, 'Toca els diners per posar-los a la safata. Toca\'ls a la safata per treure\'ls.'),
+        safata, h('p', { class: 'cartera-tit small muted txt' }, 'La teva cartera'), cartera, paga, hint, fb);
+      box.replaceChildren(card);
+      pinta();
+      function pinta() {
+        const ord = posat.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v);
+        safata.replaceChildren(...(ord.length ? ord.map(({ v, i }) => h('button', { class: 'diner-btn a-safata', type: 'button', 'aria-label': 'Treu ' + M.EUROS.nomComplet(v * 100), onclick: () => { posat.splice(i, 1); pinta(); } }, M.EUROS.dibuix(v * 100)))
+          : [h('p', { class: 'muted txt' }, 'La safata és buida.')]));
+      }
+      function comprova() {
+        if (!posat.length) { M.shake(safata); return; }
+        const total = posat.reduce((s, v) => s + v, 0);
+        if (total === preu) {
+          if (intents === 0) encerts++;
+          recordar({ n: preu, type: 'botiga' }, intents === 0);
+          M.$$('button', card).forEach(b => { b.disabled = true; });
+          hint.hidden = true;
+          fb.replaceChildren(h('p', { class: 'good txt' }, M.pick(['Pagat!', 'Just!', 'Molt bé!']) + ' 🎉'), h('p', { class: 'done-line' }, M.bigNum(preu), ' €'));
+          M.bounce(card);
+          const nx = h('button', { class: 'btn btn-primary btn-lg wide', type: 'button', onclick: () => { k++; compra(); } }, k + 1 < preus.length ? 'Una altra compra →' : 'Endavant →');
+          fb.append(nx); nx.focus();
+          return;
+        }
+        intents++; errors++;
+        if (intents === 1) recordar({ n: preu, type: 'botiga' }, false);
+        M.shake(card);
+        fb.replaceChildren(h('p', { class: 'bad txt' }, total > preu ? 'Has posat massa diners. Treu-ne algun.' : 'Encara no n\'hi ha prou. Posa-hi més.'));
+        hint.hidden = false;
+        hint.replaceChildren(h('span', { class: 'hint-ico', 'aria-hidden': 'true' }, '💡'), h('span', { class: 'txt' },
+          preu >= 10 ? 'Mira quantes desenes té el preu. Posa primer els bitllets (de 10 €, o de 20 € i 50 €) i després les monedes per a les unitats.'
+            : 'Compta els diners de la safata. La moneda de 2 € compta 2 i el bitllet de 5 € compta 5.'));
+      }
+    }
+    async function final() {
+      M.$$('i', dots).forEach(d => d.className = 'done');
+      const stars = errors === 0 ? 3 : errors <= 2 ? 2 : 1;
+      M.logSession({ mode: 'botiga', nivell: lv, ok: encerts, ko: errors, stars });
+      const won = M.addStars(stars);
+      if (stars === 3) M.confetti();
+      box.replaceChildren(h('section', { class: 'card center endcard' },
+        h('div', { class: 'end-stars', 'aria-label': stars + ' estrelles' }, [1, 2, 3].map(j => h('span', { class: j <= stars ? 'on' : '' }, '★'))),
+        h('h2', { class: 'txt' }, 'Has fet totes les compres!'),
+        h('div', { class: 'row-btns' }, h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => M.go('nivell/' + lv) }, 'Prou'))));
+      M.releaseBusy();
+      if (won) await M.celebrateSticker(won);
+      M.checkTime();
+    }
+  }
+
   /* ---------- Pantalles ---------- */
   M.routes.inici = function (main) {
     const c = cd();
@@ -419,7 +513,7 @@
     });
     main.append(path,
       h('div', { class: 'row-btns' }, h('a', { class: 'btn btn-soft', href: '#/explora' }, '🔍 Explora els números')),
-      M.perAdult(h('p', null, 'Set nivells, del 10 al 199. Cada nivell té una explicació amb materials diferents (palets i paquets, bloc multibase, marcs de 10, regletes, àbac, diners, recta i taulell del 100), una pràctica de ' + RONDA + ' preguntes i un joc de memòria.'),
+      M.perAdult(h('p', null, 'Set nivells, del 10 al 199. Cada nivell té una explicació amb materials diferents (palets i paquets, bloc multibase, marcs de 10, regletes, àbac, diners, recta i taulell del 100), una pràctica de ' + RONDA + ' preguntes, un joc de memòria i la botiga (pagar el preu just amb monedes d\'1 i 2 € i bitllets de 5 a 100 €).'),
         h('p', null, 'El nivell següent s\'obre quan la pràctica surt bé (2 estrelles o més). També el podeu obrir des de la zona de pares.'),
         h('p', null, 'Si s\'equivoca, surt una pista que explica com pensar-ho, sense dir el resultat, i la pregunta torna a sortir al final.')));
   };
@@ -432,7 +526,8 @@
     main.append(h('div', { class: 'big-menu' },
       h('a', { class: 'bm bm-1', href: '#/entén/' + lv }, h('span', { 'aria-hidden': 'true' }, '👀'), h('b', { class: 'txt' }, 'Entén-ho')),
       h('a', { class: 'bm bm-2', href: '#/practica/' + lv }, h('span', { 'aria-hidden': 'true' }, '✏️'), h('b', { class: 'txt' }, 'Practica')),
-      h('a', { class: 'bm bm-3', href: '#/joc/' + lv }, h('span', { 'aria-hidden': 'true' }, '🃏'), h('b', { class: 'txt' }, 'Memòria'))));
+      h('a', { class: 'bm bm-3', href: '#/joc/' + lv }, h('span', { 'aria-hidden': 'true' }, '🃏'), h('b', { class: 'txt' }, 'Memòria')),
+      h('a', { class: 'bm bm-4', href: '#/botiga/' + lv }, h('span', { 'aria-hidden': 'true' }, '🛒'), h('b', { class: 'txt' }, 'La botiga'))));
     main.append(M.perAdult(h('p', null, M.EXPLICA.adult[lv])));
   };
 
@@ -467,11 +562,16 @@
     if (lv > obert()) { M.go('inici'); return; }
     memoria(main, lv);
   };
+  M.routes.botiga = function (main, [n]) {
+    const lv = Math.max(1, Math.min(NIV.length, +n || 1));
+    if (lv > obert()) { M.go('inici'); return; }
+    botiga(main, lv);
+  };
   M.routes.explora = function (main) {
     main.append(M.pageHead('Explora', { back: 'inici', emoji: '🔍', sub: null }));
     const max = obert() >= 6 ? 199 : obert() >= 5 ? 99 : obert() >= 4 ? 50 : obert() >= 3 ? 90 : 20;
     main.append(h('section', { class: 'card' }, M.EXPLICA.explorer({ min: 0, max, start: Math.min(max, 23), steps: max >= 100 ? [1, 10, 100] : [1, 10], mats: ['palets', 'multibase', 'marcs', 'regletes', 'abac', 'diners'], text: 'Fes el número que vulguis.' })));
   };
 
-  M.desenes = { makeQuestions, G, L };
+  M.desenes = { makeQuestions, G, L, EUROS_NIVELL };
 })(window.M);

@@ -43,6 +43,16 @@ sw.js                         mode sense connexió per a tot el portal
 - `firestore.rules` conté les regles completes (3r + cursos). Cal publicar-les a Firebase > Firestore > Reglas.
 - La combinació de progrés és `M.mergeProfile` (nucli.js): serveix per al núvol i per al codi d'importació.
 
+## Euros (comu/js/euros.js)
+
+- Monedes: 1, 2, 5, 10, 20 i 50 cèntims, 1 € i 2 €. Bitllets: 5, 10, 20, 50, 100, 200 i 500 €. Colors i mides proporcionals als reals.
+- Els valors van en cèntims (`M.EUROS.dibuix(200)` = moneda de 2 €). A 1r encara no es fan servir cèntims (`M.EUROS.SENSE_CENTIMS`).
+- A les desenes: el material «Diners» fa servir bitllets de 10 € i monedes d'1 € com a desenes i unitats; la pregunta «Quants euros hi ha?» i el joc «La botiga» fan servir totes les monedes i bitllets del nivell.
+
+## Versions publicades
+
+- Cada fusió a main porta una etiqueta git `vX.Y.Z` (la de `comu/js/versio.js`). Per tornar enrere: un PR de revert, mai force push.
+
 ## Afegir un tema nou (per exemple, les sumes)
 
 1. Crea la carpeta `matematiques/sumes/` amb el seu `index.html` (copia el de les desenes i canvia
