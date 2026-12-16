@@ -63,7 +63,7 @@
         h('div', { class: 'duo' },
           h('figure', { class: 'rell-fig' }, UT.petit(180, { destaca: 'curta', amagaTitol: true }), h('figcaption', { class: 'txt' }, h('b', { style: { color: R.CURTA } }, 'La curta'), ' diu l\'hora.')),
           h('figure', { class: 'rell-fig' }, UT.petit(180, { destaca: 'llarga', amagaTitol: true }), h('figcaption', { class: 'txt' }, h('b', null, 'La llarga'), ' diu els minuts.'))),
-        p('El rellotge té dues agulles. La ', h('b', { style: { color: R.CURTA } }, 'curta'), ' és lila i va a poc a poc. La ', h('b', null, 'llarga'), ' és fosca i va més de pressa.')) },
+        p('El rellotge té dues agulles. La ', h('b', { style: { color: R.CURTA } }, 'curta'), ' és blava i va a poc a poc. La ', h('b', null, 'llarga'), ' és negra i va més de pressa.')) },
       { t: 'La llarga fa la volta', b: () => h('div', null,
         p('Mou l\'agulla llarga amb el dit o amb els botons. Mira què fa la curta!'),
         UT.mou({ t: 180, pas: 15 }).wrap,

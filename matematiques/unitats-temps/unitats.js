@@ -58,7 +58,7 @@
   };
   const norm = t => ((t % 720) + 720) % 720;
   const txt = s => h('span', { class: 'txt' }, s);
-  const curtaHint = t => t % 60 === 0 ? 'Mira l\'agulla curta, la lila: a quin número apunta? La llarga al 12 vol dir «en punt».'
+  const curtaHint = t => t % 60 === 0 ? 'Mira l\'agulla curta, la blava: a quin número apunta? La llarga al 12 vol dir «en punt».'
     : 'Compta els colors per on ha passat la llarga des del 12: cada color és un quart. Després mira cap a quin número va la curta.';
   /* Errors típics per a les opcions: una hora abans (dir l'hora que ja ha passat), una hora després, i quarts barrejats */
   const errorsHora = t => {
@@ -77,21 +77,21 @@
     const r = UT.rell(t, { destaca: quina, amagaTitol: true });
     return { type: 'quina', say: 'Quina agulla brilla?', visual: r.el, mode: 'choice', answer: quina,
       choices: M.shuffle([{ v: 'curta', el: txt('La curta: diu l\'hora') }, { v: 'llarga', el: txt('La llarga: diu els minuts') }]),
-      hint: () => 'Compara-les: una és més curta i més gruixuda, l\'altra és més llarga i prima.', done: () => txt(quina === 'curta' ? 'La curta, la lila, diu l\'hora.' : 'La llarga diu els minuts.') };
+      hint: () => 'Compara-les: una és més curta i més gruixuda, l\'altra és més llarga i prima.', done: () => txt(quina === 'curta' ? 'La curta, la blava, diu l\'hora.' : 'La llarga diu els minuts.') };
   };
   G.curta = () => {
     const t = hora(), n = R.h12(t / 60);
     const r = UT.rell(t, { amagaTitol: true });
     return { type: 'curta', n, say: 'On apunta l\'agulla curta?', visual: r.el, mode: 'choice', answer: n,
       choices: unics(n, M.shuffle([R.h12(n + 1), R.h12(n - 1), 12])).map(v => ({ v, el: M.h('span', { class: 'num-gran' }, String(v)) })),
-      hint: () => { r.opcions({ destaca: 'curta' }); return 'La curta és la lila i gruixuda. Segueix-la fins al número del final.'; }, done: () => txt('La curta apunta al ' + n + '.') };
+      hint: () => { r.opcions({ destaca: 'curta' }); return 'La curta és la blava i gruixuda. Segueix-la fins al número del final.'; }, done: () => txt('La curta apunta al ' + n + '.') };
   };
   G.llarga = () => {
     const t = hora() + M.pick([0, 15, 30, 45]), n = (t % 60) / 5 || 12;
     const r = UT.rell(t, { amagaTitol: true });
     return { type: 'llarga', n, say: 'On apunta l\'agulla llarga?', visual: r.el, mode: 'choice', answer: n,
       choices: [12, 3, 6, 9].map(v => ({ v, el: h('span', { class: 'num-gran' }, String(v)) })),
-      hint: () => { r.opcions({ destaca: 'llarga' }); return 'La llarga és la fosca i prima. Segueix-la fins a la vora del rellotge.'; }, done: () => txt('La llarga apunta al ' + n + '.') };
+      hint: () => { r.opcions({ destaca: 'llarga' }); return 'La llarga és la negra i prima. Segueix-la fins a la vora del rellotge.'; }, done: () => txt('La llarga apunta al ' + n + '.') };
   };
   G.enpunt = () => {
     const si = M.rand(0, 1) === 1, t = hora() + (si ? 0 : M.pick([15, 30, 45]));
@@ -113,7 +113,7 @@
     let ini = hora(); if (ini === t) ini = norm(ini + 120);
     return { type: 'posa', n: t, mode: 'posa', answer: t, pas, ini, quarts: lv >= 3,
       sayEl: () => h('h2', { class: 'say txt' }, 'Posa el rellotge a ', h('span', { class: 'frase-hora', style: t % 60 ? { '--q': R.QCOLORS[t % 60 / 15 - 1] } : null }, R.frase(t)), '.'),
-      hint: () => t % 60 === 0 ? (pas >= 60 ? 'Mou la curta (la lila) fins al número de l\'hora. La llarga es queda al 12.' : 'En punt: la llarga al 12. Després mou fins que la curta arribi al número de l\'hora.')
+      hint: () => t % 60 === 0 ? (pas >= 60 ? 'Mou la curta (la blava) fins al número de l\'hora. La llarga es queda al 12.' : 'En punt: la llarga al 12. Després mou fins que la curta arribi al número de l\'hora.')
         : t % 60 === 30 ? 'Dos quarts: la llarga fa mitja volta i mira avall, al 6. La curta ha de quedar entre dos números, abans del que diem.'
           : 'Cada quart, la llarga avança un color. Compta els quarts des del 12. La curta va cap al número que diem.',
       done: () => [UT.fraseEl(t)] };
