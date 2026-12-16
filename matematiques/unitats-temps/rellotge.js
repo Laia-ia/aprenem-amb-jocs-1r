@@ -9,7 +9,11 @@
   const R = M.REL = {};
 
   /* ---------- Colors fixos (sempre els mateixos a totes les pantalles) ---------- */
-  R.QCOLORS = ['#3d9be9', '#2fb67c', '#f0a020', '#e64a4a']; // 1r, 2n, 3r i 4t quart de l'hora
+  // 1r, 2n, 3r i 4t quart de l'hora. Pensats també per a daltonisme: el 1r i el 3r són foscos i poc saturats
+  // (terracota i verd fosc), el 2n i el 4t clars i saturats (groc i verd menta). Quarts del costat = clar/fosc;
+  // quarts oposats = càlid/fred. Comprovats amb simulació de protanopia, deuteranopia i tritanopia.
+  R.QCOLORS = ['#A9592A', '#FFD43B', '#2F6F6A', '#7FE3C4'];
+  R.QTEXT = ['#fff', '#2b2d42', '#fff', '#2b2d42']; // color de lletra llegible a sobre de cada quart
   R.CURTA = '#5b5bd6';  // agulla curta (hores), lila
   R.LLARGA = '#2b2d42'; // agulla llarga (minuts), fosca
 
@@ -83,8 +87,8 @@
     svg.append(S('circle', { r: 102, fill: '#fff', stroke: '#2b2d42', 'stroke-width': 5 }));
     const quarts = S('g', { class: 'rell-quarts' });
     for (let i = 0; i < 4; i++) {
-      const a0 = (i * 90 - 90) * Math.PI / 180, a1 = ((i + 1) * 90 - 90) * Math.PI / 180, rr = 96;
-      quarts.append(S('path', { d: `M0 0 L${rr * Math.cos(a0)} ${rr * Math.sin(a0)} A${rr} ${rr} 0 0 1 ${rr * Math.cos(a1)} ${rr * Math.sin(a1)} Z`, fill: R.QCOLORS[i], opacity: 0.28 }));
+      const a0 = (i * 90 - 90) * Math.PI / 180, a1 = ((i + 1) * 90 - 90) * Math.PI / 180, rr = 84; // la vora de les marques queda blanca
+      quarts.append(S('path', { d: `M0 0 L${rr * Math.cos(a0)} ${rr * Math.sin(a0)} A${rr} ${rr} 0 0 1 ${rr * Math.cos(a1)} ${rr * Math.sin(a1)} Z`, fill: R.QCOLORS[i] }));
     }
     svg.append(quarts);
     const marques = S('g');
@@ -93,25 +97,27 @@
       marques.append(S('line', { x1: Math.sin(a) * (gros ? 86 : 92), y1: -Math.cos(a) * (gros ? 86 : 92), x2: Math.sin(a) * 98, y2: -Math.cos(a) * 98, stroke: '#2b2d42', 'stroke-width': gros ? 3 : 1.2, 'stroke-linecap': 'round' }));
     }
     svg.append(marques);
+    const fonsNums = S('g', { class: 'rell-fons-nums' }); // amb els quarts pintats, cada número va sobre un cercle blanc
     const nums = S('g', { class: 'rell-nums' });
     for (let n = 1; n <= 12; n++) {
       const a = n * 30 * Math.PI / 180;
+      fonsNums.append(S('circle', { cx: Math.sin(a) * 72, cy: -Math.cos(a) * 72, r: 14, fill: '#fff' }));
       nums.append(S('text', { x: Math.sin(a) * 72, y: -Math.cos(a) * 72 + 7, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800, fill: '#2b2d42' }, String(n)));
     }
-    svg.append(nums);
+    svg.append(fonsNums, nums);
     const anella = S('g', { class: 'rell-anella' });
     if (o.anella) {
       for (let i = 0; i < 12; i++) {
         const a = i * 30 * Math.PI / 180;
-        anella.append(S('circle', { cx: Math.sin(a) * 119, cy: -Math.cos(a) * 119, r: 12.5, fill: R.QCOLORS[Math.floor(i / 3)], opacity: 0.9 }),
-          S('text', { x: Math.sin(a) * 119, y: -Math.cos(a) * 119 + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff' }, String(i * 5).padStart(2, '0')));
+        anella.append(S('circle', { cx: Math.sin(a) * 119, cy: -Math.cos(a) * 119, r: 12.5, fill: R.QCOLORS[Math.floor(i / 3)], stroke: '#2b2d42', 'stroke-width': 1.5 }),
+          S('text', { x: Math.sin(a) * 119, y: -Math.cos(a) * 119 + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: R.QTEXT[Math.floor(i / 3)] }, String(i * 5).padStart(2, '0')));
       }
       svg.append(anella);
     }
-    const llarga = S('g', { class: 'rell-llarga' }, S('line', { x1: 0, y1: 12, x2: 0, y2: -84, stroke: R.LLARGA, 'stroke-width': 6, 'stroke-linecap': 'round' }), S('circle', { cx: 0, cy: -84, r: 0.1 }));
-    const curta = S('g', { class: 'rell-curta' }, S('line', { x1: 0, y1: 10, x2: 0, y2: -52, stroke: R.CURTA, 'stroke-width': 11, 'stroke-linecap': 'round' }));
+    const llarga = S('g', { class: 'rell-llarga' }, S('line', { x1: 0, y1: 12, x2: 0, y2: -84, stroke: '#fff', 'stroke-width': 10, 'stroke-linecap': 'round', class: 'rell-vora' }), S('line', { x1: 0, y1: 12, x2: 0, y2: -84, stroke: R.LLARGA, 'stroke-width': 6, 'stroke-linecap': 'round' }), S('circle', { cx: 0, cy: -84, r: 0.1 }));
+    const curta = S('g', { class: 'rell-curta' }, S('line', { x1: 0, y1: 10, x2: 0, y2: -52, stroke: '#fff', 'stroke-width': 15, 'stroke-linecap': 'round', class: 'rell-vora' }), S('line', { x1: 0, y1: 10, x2: 0, y2: -52, stroke: R.CURTA, 'stroke-width': 11, 'stroke-linecap': 'round' }));
     const halo = S('circle', { class: 'rell-halo', r: 0, fill: 'none' });
-    svg.append(halo, curta, llarga, S('circle', { r: 7, fill: '#2b2d42' }));
+    svg.append(halo, curta, llarga, S('circle', { r: 7, fill: '#2b2d42', stroke: '#fff', 'stroke-width': 2 }));
     const api = { el: svg };
     function pinta() {
       const hh = (t / 60) % 12, m = t % 60;
@@ -119,6 +125,7 @@
       llarga.setAttribute('transform', `rotate(${m * 6})`);
       titol.textContent = o.amagaTitol ? 'Rellotge' : 'Rellotge: ' + R.diu(t);
       quarts.style.display = o.quarts ? '' : 'none';
+      fonsNums.style.display = o.quarts && o.numeros !== false ? '' : 'none';
       curta.style.display = o.curta === false ? 'none' : '';
       llarga.style.display = o.llarga === false ? 'none' : '';
       curta.classList.toggle('destaca', o.destaca === 'curta');
@@ -190,8 +197,10 @@
     let prev = des;
     salts.forEach((s, i) => {
       const x0 = x(prev), x1 = x(s.fins), mid = (x0 + x1) / 2, alt = Math.min(34, 10 + (x1 - x0) / 4);
-      svg.append(S('path', { d: `M${x0} ${Y - 4} Q${mid} ${Y - 4 - alt * 2} ${x1} ${Y - 4}`, fill: 'none', stroke: R.QCOLORS[i % 4], 'stroke-width': 3, 'stroke-dasharray': '1 0' }),
-        S('text', { x: mid, y: Y - 8 - alt, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: R.QCOLORS[i % 4] }, s.text));
+      const arc = `M${x0} ${Y - 4} Q${mid} ${Y - 4 - alt * 2} ${x1} ${Y - 4}`;
+      svg.append(S('path', { d: arc, fill: 'none', stroke: '#2b2d42', 'stroke-width': 6, 'stroke-linecap': 'round' }),
+        S('path', { d: arc, fill: 'none', stroke: R.QCOLORS[i % 4], 'stroke-width': 3.5, 'stroke-linecap': 'round' }),
+        S('text', { x: mid, y: Y - 8 - alt, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#2b2d42' }, s.text));
       prev = s.fins;
     });
     const punt = (t, color, txt) => { svg.append(S('circle', { cx: x(t), cy: Y, r: 6, fill: color }), S('text', { x: x(t), y: Y + 42, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: color }, txt)); };

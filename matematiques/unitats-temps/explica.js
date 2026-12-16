@@ -108,7 +108,7 @@
       { t: 'Quatre quarts', b: () => h('div', null,
         p('El rellotge es parteix en 4 trossos iguals: els ', h('b', null, 'quarts'), '. Cada quart té sempre el seu color.'),
         UT.rell(0, { quarts: true, amagaTitol: true, curta: false, llarga: false }).el,
-        h('p', { class: 'center' }, R.QCOLORS.map((c, i) => h('span', { class: 'xip-quart txt', style: { '--q': c } }, ['1r', '2n', '3r', '4t'][i] + ' quart')))) },
+        h('p', { class: 'center' }, R.QCOLORS.map((c, i) => h('span', { class: 'xip-quart txt', style: { '--q': c, '--qt': R.QTEXT[i] } }, ['1r', '2n', '3r', '4t'][i] + ' quart')))) },
       { t: 'La llarga va de quart en quart', b: () => h('div', null,
         p('Cada vegada que la llarga avança un color, passa un quart.'),
         UT.filera([180, 195, 210, 225, 240], { quarts: true })) },
