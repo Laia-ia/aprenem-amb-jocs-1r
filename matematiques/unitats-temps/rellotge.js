@@ -143,7 +143,7 @@
     api.set = nt => { t = ((nt % 720) + 720) % 720; pinta(); };
     api.get = () => t;
     api.opcions = canvis => { Object.assign(o, canvis); pinta(); };
-    api.moure = delta => { api.set(t + delta); o.onChange && o.onChange(t); };
+    api.moure = delta => { api.set(t + delta); o.onChange && o.onChange(t, delta); }; // delta: per saber si s'ha passat de les 12 (dia de 24 h)
     pinta();
     if (o.mou) {
       // s'arrossega l'agulla llarga i la curta avança sola (com un rellotge de debò)
@@ -159,7 +159,7 @@
         let mm = Math.round(angle(e) / 6 / pas) * pas % 60;
         let delta = mm - (t % 60);
         if (delta < -30) delta += 60; if (delta > 30) delta -= 60;
-        if (delta) { t = ((t + delta) % 720 + 720) % 720; pinta(); o.onChange && o.onChange(t); }
+        if (delta) { t = ((t + delta) % 720 + 720) % 720; pinta(); o.onChange && o.onChange(t, delta); }
       };
       svg.addEventListener('pointerdown', e => { drag = true; svg.setPointerCapture(e.pointerId); mouA(e); e.preventDefault(); });
       svg.addEventListener('pointermove', e => { if (drag) mouA(e); });
