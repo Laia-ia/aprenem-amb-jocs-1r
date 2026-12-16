@@ -9,7 +9,7 @@
   const NIV = C.nivells;
   const RONDA = 6; // preguntes per pràctica: curt, per a 1r
 
-  /* ---------- Dos blocs que s'obren cadascun pel seu compte: calendari (1–4) i rellotge (5–8) ----------
+  /* ---------- Una sola escala (ordre de Barcanova): dies, setmanes, mesos, estacions; després el rellotge ----------
      Les preguntes del rellotge fan servir el nivell dins del bloc (1–4): rl(lv). */
   const BLOCS = C.blocs;
   const blocDe = lv => BLOCS.find(b => lv >= b.de && lv <= b.fins);
@@ -27,9 +27,9 @@
   const wpick = obj => { const e = Object.entries(obj); let r = Math.random() * e.reduce((s, x) => s + x[1], 0); for (const [k, w] of e) { r -= w; if (r <= 0) return k; } return e[0][0]; };
   const TIPUS = {
     1: { diaDesp: 2, diaAbans: 2, dema: 2, ahir: 1, escola: 2, serieDies: 2 },
-    2: { mesDesp: 3, mesAbans: 2, serieMesos: 2, quantsMesos: 1, primerUltim: 1 },
-    3: { estMes: 3, estSigne: 3, estDesp: 2, estMesos: 1 },
-    4: { calDia: 3, calSetmana: 2, calQuants: 2, calToca: 2 },
+    2: { calSetmana: 3, calDia: 2, calQuants: 2, calToca: 2, setDies: 1 },
+    3: { mesDesp: 3, mesAbans: 2, serieMesos: 2, quantsMesos: 1, primerUltim: 1 },
+    4: { estMes: 3, estSigne: 3, estDesp: 2, estMesos: 1 },
     5: { quina: 2, curta: 2, llarga: 2, enpunt: 2 },
     6: { llegeix: 3, posa: 2, tria: 2, activitat: 2 },
     7: { llegeix: 3, posa: 2, tria: 2, onCurta: 2 },
@@ -46,8 +46,8 @@
     M.saveSoon();
   }
   const fet = n => !!((cd() || {}).nivells[n] || {}).fet;
-  /* Obert: el primer de cada bloc, o si l'anterior del bloc està superat (o si la família l'ha obert) */
-  const obert = n => n >= 1 && n <= NIV.length && (n === blocDe(n).de || fet(n - 1) || ((cd() || {}).obert || 1) >= n);
+  /* Obert: el primer, o si l'anterior està superat (o si la família l'ha obert) */
+  const obert = n => n >= 1 && n <= NIV.length && (n === 1 || fet(n - 1) || ((cd() || {}).obert || 1) >= n);
   const proposat = () => { const o = NIV.map(x => x.n).filter(obert); return o.find(n => !fet(n)) || o[o.length - 1]; };
 
   /* ---------- Ajudes ---------- */
@@ -71,7 +71,7 @@
      Cada pregunta: { type, n, say, visual, mode: 'choice'|'num'|'posa'|'toca'|'pick', answer, choices:[{v, el}], hint(), done() }
      Les pistes mai donen el resultat: expliquen com pensar-ho i ressalten el dibuix. */
   const G = {};
-  // Nivell 1: les agulles
+  // Nivell 5: les agulles
   G.quina = () => {
     const t = HORES[1](), quina = M.pick(['curta', 'llarga']);
     const r = UT.rell(t, { destaca: quina, amagaTitol: true });
@@ -100,7 +100,7 @@
       choices: [{ v: true, el: txt('👍 Sí') }, { v: false, el: txt('✋ No') }],
       hint: () => { r.opcions({ destaca: 'llarga' }); return 'En punt vol dir que la llarga mira amunt, al 12.'; }, done: () => [UT.fraseEl(t)] };
   };
-  // Nivells 2–4: llegir, posar, triar
+  // Nivells 6–8: llegir, posar, triar
   G.llegeix = lv => {
     const t = HORES[lv]();
     const r = UT.rell(t, { amagaTitol: true, quarts: lv === 4 });
@@ -150,7 +150,7 @@
       hint: () => 'Comença al 12 i segueix el camí de la llarga. Compta els colors per on ha passat.', done: () => txt(['', 'Un quart', 'Dos quarts', 'Tres quarts'][q] + '.') };
   };
 
-  // Nivell 5: els dies de la setmana
+  // Nivell 1: els dies de la setmana
   const dies = (ans, cands) => unics(ans, cands.map(i => (i + 7) % 7)).map(v => ({ v, el: CAL.fitxaDia(v) }));
   const filaDies = (i, dir) => h('div', { class: 'veins' }, dir > 0 ? [CAL.fitxaDia(i), h('span', { class: 'arrow' }, '→'), h('span', { class: 'qbox' }, '?')] : [h('span', { class: 'qbox' }, '?'), h('span', { class: 'arrow' }, '←'), CAL.fitxaDia(i)]);
   const pistaDies = (visual, i) => { visual.after(h('div', { class: 'fitxes petites' }, CAL.DIES.map((d, k) => CAL.fitxaDia(k, { marca: k === i })))); };
@@ -168,7 +168,9 @@
   G.serieDies = () => { const s = M.rand(0, 6), gap = M.rand(1, 2), seq = [0, 1, 2, 3].map(k => (s + k) % 7), a = seq[gap];
     return { type: 'serieDies', n: a, say: 'Quin dia falta?', visual: h('div', { class: 'serie' }, seq.map((d, k) => k === gap ? h('span', { class: 'qbox' }, '?') : CAL.fitxaDia(d))), mode: 'choice', answer: a, choices: dies(a, [a + 1, a - 1, a + 3]), hint: () => 'Llegeix els dies en veu alta, en ordre. Quin et salta?', done: () => [CAL.fitxaDia(a)] }; };
 
-  // Nivell 6: els mesos
+  G.setDies = () => ({ type: 'setDies', say: 'Quants dies té una setmana?', visual: h('div', { class: 'fitxes petites' }, CAL.DIES.map((d, k) => CAL.fitxaDia(k))), mode: 'num', answer: 7, hint: () => 'Compta els dies d\'un en un, del dilluns al diumenge.', done: () => txt('Una setmana té 7 dies.') });
+
+  // Nivell 3: els mesos
   const mesos = (ans, cands) => unics(ans, cands.map(i => (i + 12) % 12)).map(v => ({ v, el: CAL.fitxaMes(v) }));
   const filaMes = (i, dir) => h('div', { class: 'veins' }, dir > 0 ? [CAL.fitxaMes(i), h('span', { class: 'arrow' }, '→'), h('span', { class: 'qbox' }, '?')] : [h('span', { class: 'qbox' }, '?'), h('span', { class: 'arrow' }, '←'), CAL.fitxaMes(i)]);
   const pistaRoda = (visual, i) => visual.after(CAL.roda({ marca: i, petita: true }));
@@ -182,7 +184,7 @@
   G.primerUltim = () => { const primer = M.rand(0, 1) === 1, a = primer ? 0 : 11;
     return { type: 'primerUltim', n: a, say: primer ? 'Quin és el primer mes de l\'any?' : 'Quin és l\'últim mes de l\'any?', mode: 'choice', answer: a, choices: mesos(a, primer ? [11, 8, 1] : [0, 5, 10]), hint: () => primer ? 'És el mes de Cap d\'Any, quan comença l\'any nou.' : 'És el mes de Nadal.', done: () => [CAL.fitxaMes(a)] }; };
 
-  // Nivell 7: les estacions
+  // Nivell 4: les estacions
   const estOpts = ans => CAL.ORDRE_EST.map(e => ({ v: e.id, el: CAL.fitxaEst(e) }));
   G.estMes = () => { const e = M.pick(CAL.ESTACIONS), m = M.pick(e.mesos);
     return { type: 'estMes', n: m, sayEl: () => h('h2', { class: 'say txt' }, 'De quina estació és el mes ', h('b', null, CAL.del(m)), '?'), mode: 'choice', answer: e.id, choices: estOpts(),
@@ -195,7 +197,7 @@
       hint: () => 'Les estacions van en roda: tardor, hivern, primavera, estiu… i torna a començar.', done: () => [CAL.fitxaEst(e), ' → ', CAL.fitxaEst(a)] }; };
   G.estMesos = () => ({ type: 'estMesos', say: 'Quantes estacions té un any?', mode: 'num', answer: 4, visual: CAL.roda({ petita: true }), hint: () => 'Compta els dibuixets del mig de la roda.', done: () => txt('Un any té 4 estacions.') });
 
-  // Nivell 8: el calendari (el mes d'ara)
+  // Nivell 2: les setmanes al calendari (el mes d'ara)
   const ara = () => { const d = new Date(); return { any: d.getFullYear(), mes: d.getMonth(), avui: d.getDate() }; };
   G.calDia = () => { const { any, mes } = ara(); const f = CAL.full(any, mes, {}); const d = M.rand(1, f.dies); f.marca([d]); const a = f.diaSetmana(d);
     return { type: 'calDia', n: a, sayEl: () => h('h2', { class: 'say txt' }, 'Quin dia de la setmana és el ', h('b', null, String(d)), '?'), visual: f, mode: 'choice', answer: a, choices: dies(a, [a + 1, a - 1, a + 2]),
@@ -315,7 +317,7 @@
       const c = cd();
       const nv = c.nivells[lv] || (c.nivells[lv] = { rondes: 0, best: 0 });
       nv.rondes++; nv.best = Math.max(nv.best, stars);
-      const seguent = lv < blocDe(lv).fins ? lv + 1 : null, jaObert = seguent && obert(seguent);
+      const seguent = lv < NIV.length ? lv + 1 : null, jaObert = seguent && obert(seguent);
       if (stars >= 2 && !nv.fet) nv.fet = Date.now();
       const newLevel = !!(seguent && !jaObert && obert(seguent));
       M.logSession({ mode: 'practica', nivell: lv, ok: total - ko, ko, stars });
@@ -394,8 +396,8 @@
   function ordre(main, lv) {
     let items, titol;
     if (lv === 1) { const s = M.pick([0, 0, M.rand(0, 6)]); items = [0, 1, 2, 3, 4, 5, 6].map(k => ({ el: () => CAL.fitxaDia((s + k) % 7) })); titol = s === 0 ? 'Posa els dies de la setmana en ordre, des del dilluns.' : 'Posa els dies en ordre, començant pel ' + CAL.DIES[s] + '.'; }
-    else if (lv === 2) { const s = M.rand(0, 11); items = [0, 1, 2, 3, 4, 5].map(k => ({ el: () => CAL.fitxaMes((s + k) % 12) })); titol = 'Posa els mesos en ordre, començant ' + (/^[aeiou]/.test(CAL.MESOS[s]) ? "per l'" : 'pel ') + CAL.MESOS[s] + '.'; }
-    else if (lv === 3) { const s = M.rand(0, 3), e = CAL.ORDRE_EST[s]; items = [0, 1, 2, 3].map(k => ({ el: () => CAL.fitxaEst(CAL.ORDRE_EST[(s + k) % 4]) })); titol = 'Posa les estacions en ordre, començant per ' + (/^[aeiouh]/.test(e.nom) ? "l'" : 'la ') + e.nom + '.'; }
+    else if (lv === 3) { const s = M.rand(0, 11); items = [0, 1, 2, 3, 4, 5].map(k => ({ el: () => CAL.fitxaMes((s + k) % 12) })); titol = 'Posa els mesos en ordre, començant ' + (/^[aeiou]/.test(CAL.MESOS[s]) ? "per l'" : 'pel ') + CAL.MESOS[s] + '.'; }
+    else if (lv === 4) { const s = M.rand(0, 3), e = CAL.ORDRE_EST[s]; items = [0, 1, 2, 3].map(k => ({ el: () => CAL.fitxaEst(CAL.ORDRE_EST[(s + k) % 4]) })); titol = 'Posa les estacions en ordre, començant per ' + (/^[aeiouh]/.test(e.nom) ? "l'" : 'la ') + e.nom + '.'; }
     else { const { any, mes } = ara(); const f = CAL.full(any, mes, {}); const i = M.rand(0, 6); const ds = []; for (let x = 1; x <= f.dies; x++) if (f.diaSetmana(x) === i) ds.push(x); items = ds.map(d => ({ el: () => h('span', { class: 'num-gran' }, String(d)) })); titol = 'Ordena els ' + CAL.DIES[i] + ' d\'aquest mes, del primer a l\'últim. Van de 7 en 7!'; }
     items.forEach((it, k) => { it.k = k; });
     let seg = 0, errors = 0;
@@ -405,7 +407,7 @@
     M.shuffle(items).forEach(it => {
       const b = h('button', { class: 'choice', type: 'button', onclick: () => {
         if (it.k === seg) { b.remove(); tren.append(h('span', { class: 'vago' }, it.el())); seg++; if (seg === items.length) fiJoc(main, lv, 'ordre', errors === 0 ? 3 : errors <= 2 ? 2 : 1, items.length, errors, 'Tot en ordre!'); }
-        else { errors++; M.shake(b); if (errors === 2) M.toast(lv === 4 ? '💡 Busca el número més petit dels que queden.' : '💡 Digues-los en veu alta, en ordre: quin ve ara?'); }
+        else { errors++; M.shake(b); if (errors === 2) M.toast(lv === 2 ? '💡 Busca el número més petit dels que queden.' : '💡 Digues-los en veu alta, en ordre: quin ve ara?'); }
       } }, it.el());
       pila.append(b);
     });
@@ -436,9 +438,9 @@
     };
     main.append(...BLOCS.flatMap(b => bloc(b.nom, b.e, NIV.slice(b.de - 1, b.fins))),
       h('div', { class: 'row-btns' }, h('a', { class: 'btn btn-soft', href: '#/explora' }, '🔍 Juga amb el rellotge i el calendari')),
-      M.perAdult(h('p', null, 'Dos blocs que s\'obren cadascun pel seu compte, perquè cada escola els treballa en un ordre diferent: el calendari (dies de la setmana, mesos, estacions i el full del mes) i el rellotge d\'agulles (les agulles, en punt, dos quarts i, per conèixer-los, els quarts). Cada nivell té una explicació, una pràctica de ' + RONDA + ' preguntes i un joc curt.'),
+      M.perAdult(h('p', null, 'Vuit nivells en l\'ordre de Barcanova: primer el calendari (dies de la setmana, setmanes, mesos i estacions) i després el rellotge d\'agulles (les agulles, en punt, dos quarts i, per conèixer-los, els quarts). Cada nivell té una explicació, una pràctica de ' + RONDA + ' preguntes i un joc curt.'),
         h('p', null, 'L\'hora sempre es diu amb el sistema de quarts: «un quart de quatre», «dos quarts de quatre», «tres quarts de quatre». Els quarts tenen sempre els mateixos colors.'),
-        h('p', null, 'Dins de cada bloc, el nivell següent s\'obre quan la pràctica surt bé (2 estrelles o més). També el podeu obrir des de la zona de pares. Si s\'equivoca, surt una pista que explica com pensar-ho, sense dir el resultat.')));
+        h('p', null, 'El nivell següent s\'obre quan la pràctica surt bé (2 estrelles o més). També el podeu obrir des de la zona de pares. Si s\'equivoca, surt una pista que explica com pensar-ho, sense dir el resultat.')));
   };
 
   M.routes.nivell = function (main, [n]) {

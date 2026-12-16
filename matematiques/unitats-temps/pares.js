@@ -34,6 +34,7 @@
     calDia: ['Dia de la setmana d’una data', 'Al calendari de casa: «el 15, quin dia és?» (pujar per la columna).'],
     calSetmana: ['Una setmana després', 'Al calendari: la casella de sota és una setmana després.'],
     calQuants: ['Comptar dies al calendari', 'Comptar quants dissabtes té el mes.'],
+    setDies: ['Quants dies té una setmana', 'Comptar els dies d’una setmana al calendari de casa.'],
     calToca: ['Trobar un dia al calendari', 'Marcar al calendari el primer dimarts, l’aniversari, les vacances…'],
     memoria: ['Memòria', ''],
     ordre: ['Posa en ordre', '']
@@ -51,8 +52,7 @@
     const wrap = h('div');
     const llista = nivs => h('ol', { class: 'lv-list', start: nivs[0].n }, nivs.map(n => {
       const x = d.nivells[n.n] || {};
-      const b = C.blocs.find(x => n.n >= x.de && n.n <= x.fins);
-      const obert = n.n === b.de || (d.obert || 1) >= n.n || !!(d.nivells[n.n - 1] || {}).fet;
+      const obert = n.n === 1 || (d.obert || 1) >= n.n || !!(d.nivells[n.n - 1] || {}).fet;
       const st = !obert ? '🔒 tancat' : x.fet ? '✅ superat ' + '★'.repeat(x.best || 0) : x.rondes ? '✏️ en camí' : (d.vist || {})[n.n] ? '👀 explicació vista' : '🔓 obert';
       return h('li', null, h('b', null, n.e + ' ' + n.nom), h('span', { class: 'muted small' }, ' · ' + st + (x.rondes ? ' · ' + x.rondes + ' pràctiques' : '')));
     }));

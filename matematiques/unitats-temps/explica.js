@@ -134,7 +134,7 @@
         h('div', { class: 'roda-dies' }, CAL.DIES.map((d, i) => h('span', { style: { '--i': i } }, CAL.fitxaDia(i)))),
         p('Prova de dir-los ben de pressa, com una cançó.')) }
     ],
-    2: [
+    3: [
       { t: 'Els 12 mesos', b: () => h('div', null,
         p('Un ', h('b', null, 'any'), ' té 12 mesos. El primer és el gener i l\'últim, el desembre.'),
         CAL.roda({ marca: new Date().getMonth() }),
@@ -152,7 +152,7 @@
           h('li', null, '🏫 Al setembre comencem l\'escola.'), h('li', null, '🎄 Al desembre és Nadal.'), h('li', null, '🐉 A l\'abril és Sant Jordi.'), h('li', null, '🏖️ Al juliol i l\'agost fem vacances.')),
         p('Quin mes és el teu aniversari?')) }
     ],
-    3: [
+    4: [
       { t: 'Quatre estacions', b: () => h('div', null,
         p('L\'any té 4 ', h('b', null, 'estacions'), '. Cadascuna dura uns 3 mesos.'),
         h('div', { class: 'fitxes' }, CAL.ORDRE_EST.map(e => CAL.fitxaEst(e))),
@@ -169,9 +169,9 @@
         CAL.roda(),
         p('Ara som a ', h('b', null, CAL.estacioDe(new Date().getMonth(), new Date().getDate()).nom), '.')) }
     ],
-    4: [
+    2: [
       { t: 'Un full del calendari', b: () => { const d = new Date(); return h('div', null,
-        p('Cada full és un mes. Cada fila és una setmana. Cada columna és un dia de la setmana.'),
+        p('Cada full del calendari és un mes. Cada fila és una setmana de 7 dies. Cada columna és un dia de la setmana.'),
         CAL.full(d.getFullYear(), d.getMonth(), { avui: d.getDate() }),
         p('El dia d\'avui és el rodó.')); } },
       { t: 'Quin dia de la setmana?', b: () => { const d = new Date(); const f = CAL.full(d.getFullYear(), d.getMonth(), {});
@@ -191,8 +191,8 @@
     7: 'Fem servir el sistema de quarts: «dos quarts de quatre» (mai «les tres i mitja»). La clau és que diem l\'hora que ve, perquè la curta ja ha passat del 3 i va cap al 4.',
     8: 'A 1r només cal conèixer els quarts (familiarització), no dominar-los. Un quart, dos quarts i tres quarts, sempre amb els mateixos colors (blau, verd, taronja i vermell). La llarga avança tres números per cada quart. Si dubta, que compti els colors per on ha passat la llarga.',
     1: 'Els 7 dies en ordre, ahir/avui/demà i dies d\'escola o cap de setmana. Va molt bé preguntar-ho cada matí: «quin dia és avui? i demà?».',
-    2: 'Els 12 mesos en ordre i que l\'any torna a començar. Lligueu-los a fets de la família: aniversaris, Nadal, Sant Jordi, les vacances.',
-    3: 'Les 4 estacions, els seus mesos aproximats i com les reconeixem (temps, roba, natura). A 1r no cal memoritzar les dates exactes de canvi (cap al 21).',
-    4: 'El full del calendari: files = setmanes, columnes = dies de la setmana. Una setmana després és la casella de sota (+7). Un calendari de paper a casa és el millor material.'
+    3: 'Els 12 mesos en ordre i que l\'any torna a començar. Lligueu-los a fets de la família: aniversaris, Nadal, Sant Jordi, les vacances.',
+    4: 'Les 4 estacions, els seus mesos aproximats i com les reconeixem (temps, roba, natura). A 1r no cal memoritzar les dates exactes de canvi (cap al 21).',
+    2: 'El full del calendari: files = setmanes, columnes = dies de la setmana. Una setmana després és la casella de sota (+7). Un calendari de paper a casa és el millor material.'
   };
 })(window.M);

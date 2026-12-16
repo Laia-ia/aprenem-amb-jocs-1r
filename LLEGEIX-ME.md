@@ -23,7 +23,7 @@ matematiques/desenes/         un tema = una carpeta
   explica.js                  "Entén-ho" de cada nivell
   desenes.js                  nivells, exercicis, pràctica i memòria
   pares.js                    mòdul del tema per a la zona de pares
-matematiques/unitats-temps/   calendari (nivells 1–4) i rellotge (nivells 5–8), dos blocs que s'obren per separat
+matematiques/unitats-temps/   calendari (nivells 1–4) i després rellotge (nivells 5–8), una sola escala
   rellotge.js                 peça del rellotge, copiada del portal de 3r (matematiques/hora/rellotge.js)
   calendari.js                dies, mesos, estacions, roda dels mesos i full d'un mes
   explica.js, unitats.js, pares.js
@@ -57,8 +57,8 @@ sw.js                         mode sense connexió per a tot el portal
 
 - L'hora sempre amb el sistema de quarts català («un quart de quatre», «dos quarts de quatre»), mai «i quart» ni «i mitja».
   Els 4 quarts tenen sempre els mateixos colors (`M.REL.QCOLORS`), igual que a 3r.
-- Dos blocs independents (camp `blocs` del catàleg): cada escola els treballa en un ordre diferent
-  (Santillana: rellotge primer; Barcanova i orientacions del Departament: calendari primer). Els quarts, a 1r, només per conèixer-los.
+- Ordre de Barcanova (triat per la família): dies, setmanes, mesos, estacions; després les agulles, en punt, dos quarts i quarts.
+  Una sola escala de nivells (el camp `blocs` del catàleg només serveix per als títols). Els quarts, a 1r, només per conèixer-los.
 - Si el rellotge de 3r millora, es pot tornar a copiar `rellotge.js` (no depèn de res més que `M.h` i `M.svg`).
 
 ## Versions publicades
