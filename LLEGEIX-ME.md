@@ -3,7 +3,7 @@
 Portal de petites webs per repassar el que es fa a **1r de primària**. Cada web treballa **un sol concepte**
 i les sessions són curtes: per defecte **7 minuts al dia** per infant, i després surt "Prou per avui!".
 
-Ara hi ha: **Matemàtiques › Les desenes** (del 10 al 199). Aviat: sumes, restes i altres matèries.
+Ara hi ha: **Matemàtiques › Les desenes** (del 10 al 199) i **Matemàtiques › Unitats de temps** (calendari i rellotge). Aviat: sumes, restes i altres matèries.
 
 ## Com es fa servir
 
@@ -23,6 +23,10 @@ matematiques/desenes/         un tema = una carpeta
   explica.js                  "Entén-ho" de cada nivell
   desenes.js                  nivells, exercicis, pràctica i memòria
   pares.js                    mòdul del tema per a la zona de pares
+matematiques/unitats-temps/   calendari (nivells 1–4) i rellotge (nivells 5–8), dos blocs que s'obren per separat
+  rellotge.js                 peça del rellotge, copiada del portal de 3r (matematiques/hora/rellotge.js)
+  calendari.js                dies, mesos, estacions, roda dels mesos i full d'un mes
+  explica.js, unitats.js, pares.js
 comu/                         part comuna a totes les webs del curs
   js/nucli.js                 dades, perfils, estrelles per matèria, àlbum, finestres, teclat, navegació
   js/cataleg.js               llista de matèries i temes (aquí s'afegeix un tema nou)
@@ -48,6 +52,14 @@ sw.js                         mode sense connexió per a tot el portal
 - Monedes: 1, 2, 5, 10, 20 i 50 cèntims, 1 € i 2 €. Bitllets: 5, 10, 20, 50, 100, 200 i 500 €. Colors i mides proporcionals als reals.
 - Els valors van en cèntims (`M.EUROS.dibuix(200)` = moneda de 2 €). A 1r encara no es fan servir cèntims (`M.EUROS.SENSE_CENTIMS`).
 - A les desenes: el material «Diners» fa servir bitllets de 10 € i monedes d'1 € com a desenes i unitats; la pregunta «Quants euros hi ha?» i el joc «La botiga» fan servir totes les monedes i bitllets del nivell.
+
+## Unitats de temps
+
+- L'hora sempre amb el sistema de quarts català («un quart de quatre», «dos quarts de quatre»), mai «i quart» ni «i mitja».
+  Els 4 quarts tenen sempre els mateixos colors (`M.REL.QCOLORS`), igual que a 3r.
+- Dos blocs independents (camp `blocs` del catàleg): cada escola els treballa en un ordre diferent
+  (Santillana: rellotge primer; Barcanova i orientacions del Departament: calendari primer). Els quarts, a 1r, només per conèixer-los.
+- Si el rellotge de 3r millora, es pot tornar a copiar `rellotge.js` (no depèn de res més que `M.h` i `M.svg`).
 
 ## Versions publicades
 
