@@ -14,8 +14,9 @@
   // quarts oposats = càlid/fred. Comprovats amb simulació de protanopia, deuteranopia i tritanopia.
   R.QCOLORS = ['#A9592A', '#FFD43B', '#2F6F6A', '#7FE3C4'];
   R.QTEXT = ['#fff', '#2b2d42', '#fff', '#2b2d42']; // color de lletra llegible a sobre de cada quart
-  R.CURTA = '#5b5bd6';  // agulla curta (hores), lila
-  R.LLARGA = '#2b2d42'; // agulla llarga (minuts), fosca
+  // Agulles: colors que no són de cap quart, amb vora blanca perquè es vegin sobre tots
+  R.CURTA = '#1F4FD8';  // agulla curta (hores), blava
+  R.LLARGA = '#16161f'; // agulla llarga (minuts), negra
 
   /* ---------- L'hora en paraules (sistema de quarts) ---------- */
   const HORES = ['dotze', 'una', 'dues', 'tres', 'quatre', 'cinc', 'sis', 'set', 'vuit', 'nou', 'deu', 'onze', 'dotze'];
@@ -74,14 +75,15 @@
   };
 
   /* ---------- Rellotge d'agulles (SVG) ----------
-     opcions: t (minuts), quarts (pinta els 4 quarts), anella (números dels minuts per fora),
+     opcions: t (minuts), quarts (pinta els 4 quarts), anella (números dels minuts per fora), packs (agrupa cada quart amb el seu «menys cinc» i «i cinc»),
      curta / llarga (amagar una agulla), numeros, mou (es poden moure les agulles), pas (minuts per salt en moure),
      onChange(t), mida (classe), destaca: 'curta' | 'llarga' | null */
   R.rellotge = function (o = {}) {
     let t = ((o.t || 0) % 720 + 720) % 720;
     const pas = o.pas || 1;
     const S = M.svg;
-    const VB = o.anella ? 134 : 108;
+    const ambAnella = o.anella || o.mou; // al rellotge per moure, l'anella es pot encendre i apagar
+    const VB = ambAnella ? 134 : 108;
     const svg = S('svg', { class: 'rell' + (o.mou ? ' rell-mou' : '') + (o.petit ? ' rell-petit' : ''), viewBox: `${-VB} ${-VB} ${VB * 2} ${VB * 2}`, role: 'img' });
     const titol = S('title'); svg.append(titol);
     svg.append(S('circle', { r: 102, fill: '#fff', stroke: '#2b2d42', 'stroke-width': 5 }));
@@ -106,7 +108,12 @@
     }
     svg.append(fonsNums, nums);
     const anella = S('g', { class: 'rell-anella' });
-    if (o.anella) {
+    if (ambAnella) {
+      { // paquets (es veuen amb o.packs): cada quart (o l'en punt) amb el seu «menys cinc» i el seu «i cinc»
+        const arc = (k, w, color) => { const a0 = (k * 90 - 36 - 90) * Math.PI / 180, a1 = (k * 90 + 36 - 90) * Math.PI / 180;
+          return S('path', { d: `M${119 * Math.cos(a0)} ${119 * Math.sin(a0)} A119 119 0 0 1 ${119 * Math.cos(a1)} ${119 * Math.sin(a1)}`, fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': 'round' }); };
+        for (let k = 0; k < 4; k++) anella.append(arc(k, 33, '#2b2d42'), arc(k, 29, '#efeadf'));
+      }
       for (let i = 0; i < 12; i++) {
         const a = i * 30 * Math.PI / 180;
         anella.append(S('circle', { cx: Math.sin(a) * 119, cy: -Math.cos(a) * 119, r: 12.5, fill: R.QCOLORS[Math.floor(i / 3)], stroke: '#2b2d42', 'stroke-width': 1.5 }),
@@ -117,7 +124,7 @@
     const llarga = S('g', { class: 'rell-llarga' }, S('line', { x1: 0, y1: 12, x2: 0, y2: -84, stroke: '#fff', 'stroke-width': 10, 'stroke-linecap': 'round', class: 'rell-vora' }), S('line', { x1: 0, y1: 12, x2: 0, y2: -84, stroke: R.LLARGA, 'stroke-width': 6, 'stroke-linecap': 'round' }), S('circle', { cx: 0, cy: -84, r: 0.1 }));
     const curta = S('g', { class: 'rell-curta' }, S('line', { x1: 0, y1: 10, x2: 0, y2: -52, stroke: '#fff', 'stroke-width': 15, 'stroke-linecap': 'round', class: 'rell-vora' }), S('line', { x1: 0, y1: 10, x2: 0, y2: -52, stroke: R.CURTA, 'stroke-width': 11, 'stroke-linecap': 'round' }));
     const halo = S('circle', { class: 'rell-halo', r: 0, fill: 'none' });
-    svg.append(halo, curta, llarga, S('circle', { r: 7, fill: '#2b2d42', stroke: '#fff', 'stroke-width': 2 }));
+    svg.append(halo, curta, llarga, S('circle', { r: 7, fill: R.LLARGA, stroke: '#fff', 'stroke-width': 2 }));
     const api = { el: svg };
     function pinta() {
       const hh = (t / 60) % 12, m = t % 60;
@@ -125,6 +132,8 @@
       llarga.setAttribute('transform', `rotate(${m * 6})`);
       titol.textContent = o.amagaTitol ? 'Rellotge' : 'Rellotge: ' + R.diu(t);
       quarts.style.display = o.quarts ? '' : 'none';
+      anella.style.display = o.anella ? '' : 'none';
+      anella.querySelectorAll('path').forEach(x => { x.style.display = o.packs ? '' : 'none'; });
       fonsNums.style.display = o.quarts && o.numeros !== false ? '' : 'none';
       curta.style.display = o.curta === false ? 'none' : '';
       llarga.style.display = o.llarga === false ? 'none' : '';
@@ -204,7 +213,7 @@
       prev = s.fins;
     });
     const punt = (t, color, txt) => { svg.append(S('circle', { cx: x(t), cy: Y, r: 6, fill: color }), S('text', { x: x(t), y: Y + 42, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: color }, txt)); };
-    punt(des, '#5b5bd6', 'inici');
+    punt(des, R.CURTA, 'inici');
     if (!amagaFinal) punt(fins, '#e5484d', 'final');
     return svg;
   };
