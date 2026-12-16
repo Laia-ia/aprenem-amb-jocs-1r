@@ -49,6 +49,14 @@
     s = s.charAt(0).toUpperCase() + s.slice(1);
     return punt ? s + '.' : s;
   };
+  /* Resposta a «A quina hora…?»: «A les tres», «A la una», «A un quart de quatre», «Quan falten dos minuts per a les tres» */
+  R.aLes = function (t, { moment = false, punt = false } = {}) {
+    const f = R.frase(t);
+    let s = (/^falt/.test(f) ? 'quan ' : 'a ') + f;
+    if (moment) s += ' ' + R.moment(t);
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+    return punt ? s + '.' : s;
+  };
   /* Moment del dia (t = minuts del dia, 0–1439) */
   R.MOMENTS = [
     { id: 'nit', de: 0, fins: 360, nom: 'de la nit', e: '🌙', color: '#3b3f8f' },
