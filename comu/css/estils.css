@@ -461,9 +461,9 @@ button.tc { cursor: pointer; }
 .digital { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 900; font-size: 2.2rem; letter-spacing: .05em; color: #7cf7a1; background: #1d2235; border-radius: .7rem; padding: .2rem .8rem; border: 3px solid #3a4160; }
 .digital.dig-petit { font-size: 1.1rem; padding: .05rem .45rem; border-width: 2px; vertical-align: middle; }
 .frase-hora { font-weight: 800; }
-.frase-hora[style] { text-decoration: underline 4px var(--q); text-underline-offset: .3em; }
+.frase-hora[style] { text-decoration: underline 6px var(--q); text-underline-offset: .3em; }
 .frase-carta { font-size: 1rem; line-height: 1.2; padding: .2rem; }
-.xip-quart { display: inline-block; margin: .2rem; padding: .15rem .6rem; border-radius: 999px; background: color-mix(in srgb, var(--q) 25%, white); border: 2px solid var(--q); font-weight: 800; font-size: .95rem; }
+.xip-quart { display: inline-block; margin: .2rem; padding: .15rem .6rem; border-radius: 999px; background: var(--q); color: var(--qt, #2b2d42); border: 2px solid #2b2d42; font-weight: 800; font-size: .95rem; }
 .emoji-gran { font-size: 4.5rem; }
 .num-gran { font-size: 2rem; font-weight: 900; }
 .choices-txt .choice { min-block-size: 3.6rem; font-size: 1.1rem; font-weight: 700; text-align: center; }
