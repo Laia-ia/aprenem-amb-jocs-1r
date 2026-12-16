@@ -115,19 +115,11 @@
     return el;
   };
 
-  /* ---------- Diners: bitllets de 10 €, monedes d'1 € i bitllets de 100 € ---------- */
-  function bitllet(v) {
-    const col = v === 100 ? '#5fb36b' : '#e8776a';
-    return svg('svg', { class: 'it bitllet', viewBox: '0 0 64 34', width: 64, height: 34, 'aria-hidden': 'true' },
-      svg('rect', { x: 1, y: 1, width: 62, height: 32, rx: 4, fill: col, stroke: 'rgba(0,0,0,.3)' }),
-      svg('rect', { x: 5, y: 5, width: 54, height: 24, rx: 3, fill: 'none', stroke: 'rgba(255,255,255,.6)' }),
-      svg('text', { x: 32, y: 23, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#fff' }, v + ' €'));
-  }
-  function moneda() {
-    return svg('svg', { class: 'it moneda', viewBox: '0 0 26 26', width: 26, height: 26, 'aria-hidden': 'true' },
-      svg('circle', { cx: 13, cy: 13, r: 12, fill: '#c9ccd6', stroke: '#8d92a3' }), svg('circle', { cx: 13, cy: 13, r: 8, fill: '#e2b13c' }),
-      svg('text', { x: 13, y: 17, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 900, fill: '#6b4e00' }, '1'));
-  }
+  /* ---------- Diners: bitllets de 100 € i de 10 €, monedes d'1 € (dibuixos reals de comu/js/euros.js) ----------
+     Aquí els diners fan de material de desenes: 1 bitllet de 10 € = 1 desena. La resta de monedes
+     i bitllets (2 €, 5 €, 20 €, 50 €...) surten al joc de la botiga i a «Quants diners hi ha?». */
+  const bitllet = v => M.EUROS.dibuix(v * 100);
+  const moneda = () => M.EUROS.dibuix(100);
   MAT.diners = (n, o = {}) => {
     const { c, d, u } = parts(n);
     return box('diners', n, [['g-c', many(c, () => bitllet(100))], ['g-d', many(d, () => bitllet(10))], ['g-u', fives(u, moneda)]], o);

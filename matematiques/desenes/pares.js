@@ -18,6 +18,8 @@
     descompon: ['Descompondre', '34 = 30 + 4: separar paquets i solts.'],
     trenca: ['Massa unitats soltes', 'Amb 13 solts es pot fer un paquet més.'],
     nom: ['Llegir el nom', 'Llegir números escrits amb lletres (trenta-dos).'],
+    euros: ['Comptar euros', 'Fer una botiga a casa amb monedes d’1 i 2 € i bitllets de joguina: quant tinc?'],
+    botiga: ['La botiga (pagar)', 'Posar preus a joguines i pagar el preu just amb monedes i bitllets.'],
     memoria: ['Memòria', '']
   };
 
@@ -57,7 +59,7 @@
     // darreres activitats
     const ss = p.sessions.filter(s => s.conc === 'desenes').slice(-6).reverse();
     if (ss.length) wrap.append(h('h4', null, 'Darreres activitats'), h('ul', { class: 'sess-list' }, ss.map(s => h('li', null,
-      new Date(s.d).toLocaleDateString('ca', { day: 'numeric', month: 'short' }) + ' · ' + (s.mode === 'memoria' ? 'Memòria' : 'Pràctica') + ' · ' + C.nivells[(s.nivell || 1) - 1].nom + ' · ' + '★'.repeat(s.stars || 0)))));
+      new Date(s.d).toLocaleDateString('ca', { day: 'numeric', month: 'short' }) + ' · ' + (s.mode === 'memoria' ? 'Memòria' : s.mode === 'botiga' ? 'Botiga' : 'Pràctica') + ' · ' + C.nivells[(s.nivell || 1) - 1].nom + ' · ' + '★'.repeat(s.stars || 0)))));
     return wrap;
   }
 
