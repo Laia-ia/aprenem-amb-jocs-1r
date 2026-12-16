@@ -203,7 +203,10 @@
     const a = Math.floor(des / 60) * 60, b = Math.ceil(Math.max(fins, des + 1) / 60) * 60;
     const W = 320, X0 = 18, X1 = W - 18, Y = 70;
     const x = t => X0 + (X1 - X0) * (t - a) / (b - a);
-    const svg = S('svg', { class: 'recta', viewBox: `0 0 ${W} 104`, role: 'img', 'aria-label': 'Recta del temps' });
+    // si hi ha salts estrets, a sobre només hi va el número del salt i el text va en una llegenda a sota
+    let p0 = des; const estrets = salts.some(s => { const w = x(s.fins) - x(p0); p0 = s.fins; return w < 48; });
+    const filesLlegenda = estrets ? Math.ceil(salts.length / 4) : 0;
+    const svg = S('svg', { class: 'recta', viewBox: `0 0 ${W} ${118 + filesLlegenda * 16}`, role: 'img', 'aria-label': 'Recta del temps' + (salts.length ? ': ' + salts.map(s => s.text).join(', ') : '') });
     svg.append(S('line', { x1: X0, y1: Y, x2: X1, y2: Y, stroke: '#2b2d42', 'stroke-width': 3, 'stroke-linecap': 'round' }));
     const pasMarca = b - a > 180 ? 30 : 5;
     for (let t = a; t <= b; t += pasMarca) {
@@ -217,13 +220,24 @@
       const arc = `M${x0} ${Y - 4} Q${mid} ${Y - 4 - alt * 2} ${x1} ${Y - 4}`;
       svg.append(S('path', { d: arc, fill: 'none', stroke: '#2b2d42', 'stroke-width': 6, 'stroke-linecap': 'round' }),
         S('path', { d: arc, fill: 'none', stroke: R.QCOLORS[i % 4], 'stroke-width': 3.5, 'stroke-linecap': 'round' }),
-        S('text', { x: mid, y: Y - 8 - alt, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#2b2d42' }, s.text));
+        estrets ? S('circle', { cx: mid, cy: Y - 14 - alt, r: 8, fill: '#fff', stroke: '#2b2d42', 'stroke-width': 1.5 }) : null,
+        S('text', { x: mid, y: Y - (estrets ? 10 : 8) - alt, 'text-anchor': 'middle', 'font-size': estrets ? 11 : 12, 'font-weight': 800, fill: '#2b2d42' }, estrets ? String(i + 1) : s.text));
       prev = s.fins;
     });
     const punt = (t, color, txt) => { svg.append(S('circle', { cx: x(t), cy: Y, r: 6, fill: color }), S('text', { x: x(t), y: Y + 42, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: color }, txt)); };
     punt(des, R.CURTA, 'inici');
     if (!amagaFinal) punt(fins, '#e5484d', 'final');
+    for (let f = 0; f < filesLlegenda; f++) svg.append(S('text', { x: W / 2, y: 132 + f * 16, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#2b2d42' },
+      salts.slice(f * 4, f * 4 + 4).map((s, j) => `${f * 4 + j + 1}) ${s.text}`).join('  ·  ')));
     return svg;
+  };
+  /* Un altre camí: primer hores senceres, després quarts i al final els minuts que queden */
+  R.saltsQuarts = function (des, fins) {
+    const out = []; let t = des;
+    while (t + 60 <= fins) { out.push({ fins: t + 60, text: '+1 h' }); t += 60; }
+    while (t + 15 <= fins) { out.push({ fins: t + 15, text: '+1 quart' }); t += 15; }
+    if (t < fins) out.push({ fins, text: '+' + (fins - t) + ' min' });
+    return out;
   };
   /* Salts naturals: fins a l'hora en punt, hores senceres, i els minuts que queden */
   R.saltsNaturals = function (des, fins) {
