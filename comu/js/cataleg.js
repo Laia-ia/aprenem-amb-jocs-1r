@@ -19,6 +19,23 @@
         { n: 7, nom: 'Fins al 199', e: '🚀', desc: 'Centena, desenes i unitats' }
       ]
     },
+    {
+      id: 'unitats-temps', mat: 'mat', nom: 'Unitats de temps', e: '⏰', color: '#5b5bd6',
+      href: 'matematiques/unitats-temps/index.html',
+      pares: 'matematiques/unitats-temps/pares.js',
+      desc: 'Dies, setmanes, mesos i estacions; i després el rellotge: en punt, dos quarts i quarts.',
+      blocs: [{ nom: 'El calendari', e: '📅', de: 1, fins: 4 }, { nom: 'El rellotge', e: '🕒', de: 5, fins: 8 }], // una sola escala, ordre de Barcanova
+      nivells: [
+        { n: 1, nom: 'Els dies de la setmana', e: '🗓️', desc: 'Ahir, avui i demà' },
+        { n: 2, nom: 'Les setmanes', e: '📅', desc: '7 dies fan una setmana: el full del mes' },
+        { n: 3, nom: 'Els mesos', e: '🎂', desc: 'Els 12 mesos de l\'any' },
+        { n: 4, nom: 'Les estacions', e: '🍂', desc: 'Tardor, hivern, primavera i estiu' },
+        { n: 5, nom: 'Les agulles', e: '🕒', desc: 'La curta diu l\'hora, la llarga els minuts' },
+        { n: 6, nom: 'Hores en punt', e: '🕐', desc: 'Són les tres, són les quatre…' },
+        { n: 7, nom: 'Dos quarts', e: '🕞', desc: 'Mitja hora: dos quarts de quatre' },
+        { n: 8, nom: 'Els quarts', e: '🕓', desc: 'Un quart i tres quarts' }
+      ]
+    },
     { id: 'sumes', mat: 'mat', nom: 'Les sumes', e: '➕', color: '#22a06b', aviat: true, desc: 'Ajuntar i afegir.' },
     { id: 'restes', mat: 'mat', nom: 'Les restes', e: '➖', color: '#e5484d', aviat: true, desc: 'Treure i comparar.' }
   ];
